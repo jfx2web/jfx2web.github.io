@@ -10,21 +10,13 @@
 <body>
 <h1>Hello world with a button</h1>
 <div id="app"></div>
-<p>This is the whole program. Its script is 172 KB, or 63 KB compressed, with JavaFX's properties and its modena look inside.</p>
+<p>This is all that its main method does. The script is 172 KB, or 63 KB compressed, with JavaFX's properties and its modena look inside.</p>
 <pre>
-package hello;
-
-import jfx2web.*;
-
-public final class HelloButton {
-    public static void main(String[] args) {
-        var button = new Button("Say 'Hello World'");
-        var label = new Label();
-        button.setOnAction(e -> label.setText("Hello World!"));
-        Theme.modena();
-        Live.mount("app", new VBox(10, button, label));
-    }
-}
+var button = new Button("Say 'Hello World'");
+var label = new Label();
+button.setOnAction(e -&gt; label.setText("Hello World!"));
+Theme.modena();
+Live.mount("app", new VBox(10, button, label));
 </pre>
 <p><a href="../">All demos</a></p>
 <script src="js/hello-button.js"></script>
