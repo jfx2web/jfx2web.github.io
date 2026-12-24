@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello world with a button: jfx2web</title>
+<link rel="icon" href="../favicon.png">
+<style>body { font: 16px/1.5 system-ui, sans-serif; margin: 32px auto; max-width: 720px; padding: 0 16px } pre { background: #f4f6f8; padding: 12px 16px; border-radius: 8px; overflow: auto; font-size: 14px } #app { font-size: 13px; min-height: 60px }</style>
+</head>
+<body>
+<h1>Hello world with a button</h1>
+<div id="app"></div>
+<p>This is the whole program. Its script is 172 KB, or 63 KB compressed, with JavaFX's properties and its modena look inside.</p>
+<pre>
+package hello;
+
+import jfx2web.*;
+
+public final class HelloButton {
+    public static void main(String[] args) {
+        var button = new Button("Say 'Hello World'");
+        var label = new Label();
+        button.setOnAction(e -> label.setText("Hello World!"));
+        Theme.modena();
+        Live.mount("app", new VBox(10, button, label));
+    }
+}
+</pre>
+<p><a href="../">All demos</a></p>
+<script src="js/hello-button.js"></script>
+<script>hello([]);</script>
+</body>
+</html>
