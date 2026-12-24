@@ -113,3 +113,10 @@
 #forward-button:active::before {
     content: url("../../shared-resources/button_pressed_forward.png");
 }
+:root::after {
+    content: url("../../shared-resources/button_hover_back.png") url("../../shared-resources/button_pressed_back.png") url("../../shared-resources/button_hover_stop.png") url("../../shared-resources/button_pressed_stop.png") url("../../shared-resources/button_hover_play.png") url("../../shared-resources/button_pressed_play.png") url("../../shared-resources/button_hover_pause.png") url("../../shared-resources/button_pressed_pause.png") url("../../shared-resources/button_hover_forward.png") url("../../shared-resources/button_pressed_forward.png");
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}

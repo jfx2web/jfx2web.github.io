@@ -1,0 +1,700 @@
+0
+@SwingInteropApp.java
+ /*
+  * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ package ensemble.samples.language.swing;
+ 
+-import javafx.application.Application;
++import jfx2web.Application;
+ import javafx.event.ActionEvent;
+-import javafx.scene.Parent;
+-import javafx.scene.Scene;
+-import javafx.scene.control.Button;
+-import javafx.stage.Stage;
+-
++import jfx2web.Parent;
++import jfx2web.Scene;
++import jfx2web.Button;
++import jfx2web.Stage;
++
+ /**
+  * A sample that invokes SwingInterop to run in a separate JVM.  SwingInterop shows
+  * how to embed JavaFX components, like Chart and WebView components, in a Swing
+  * application.
+  *
+  * @sampleName SwingInterop
+  * @preview preview.png
+  * @docUrl http://docs.oracle.com/javase/8/javafx/interoperability-tutorial/fx_swing.htm#JFXIP561 JavaFX-Swing Interoperability
+- * @see javafx.scene.chart.BarChart
+- * @see javafx.scene.chart.CategoryAxis
+- * @see javafx.scene.chart.Chart
+- * @see javafx.scene.chart.NumberAxis
+- * @see javafx.scene.chart.XYChart
+- * @see javafx.scene.web.WebEngine
+- * @see javafx.scene.web.WebView
++ * @see jfx2web.BarChart
++ * @see jfx2web.CategoryAxis
++ * @see jfx2web.Chart
++ * @see jfx2web.NumberAxis
++ * @see jfx2web.XYChart
++ * @see jfx2web.WebEngine
++ * @see jfx2web.WebView
+  * @conditionalFeatures SWING
+  *
+  * @related /Charts/Scatter/Scatter Chart
+  * @related /Charts/Bar/Stacked Bar Chart
+  * @related /Language/String Binding
+  * @related /Controls/WebView
+  */
+ public class SwingInteropApp extends Application {
+ 
+     final SwingInteropService service = new SwingInteropService();
+     final Button button = new Button("Run SwingInterop");
+ 
+     public Parent createContent() {
+         button.setPrefSize(180, 45);
+         button.setOnAction((ActionEvent t) -> {
+             service.restart();
+         });
+         button.disableProperty().bind(service.bp);
+         return button;
+     }
+ 
+     @Override
+     public void stop() {
+         if (service.isRunning()) {
+             service.cancel();
+         }
+     }
+ 
+     @Override
+     public void start(Stage primaryStage) throws Exception {
+         primaryStage.setScene(new Scene(createContent()));
+         primaryStage.show();
+     }
+ 
+     /**
+      * Java main for when running without JavaFX launcher
+      * @param args command line arguments
+      */
+     public static void main(String[] args) {
+         launch(args);
+     }
+ }
+@SampleTableModel.java
+ /*
+  * Copyright (c) 2008, 2021, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.swing;
+ 
+ import java.util.Arrays;
+ import java.util.List;
+ 
+ import javax.swing.table.AbstractTableModel;
+ 
+ import javafx.collections.FXCollections;
+ import javafx.collections.ObservableList;
+-import javafx.scene.chart.BarChart;
+-
++import jfx2web.BarChart;
++
+ /**
+  * SampleTableModel
+  */
+ public class SampleTableModel extends AbstractTableModel {
+ 
+     private static ObservableList<BarChart.Series> bcData;
+     private final String[] names = {"2007", "2008", "2009"};
+     private Object[][] data = {
+         {Double.valueOf(567), Double.valueOf(956), Double.valueOf(1154)},
+         {Double.valueOf(1292), Double.valueOf(1665), Double.valueOf(1927)},
+         {Double.valueOf(1292), Double.valueOf(2559), Double.valueOf(2774)}
+     };
+ 
+     public double getTickUnit() {
+         return 1000;
+     }
+ 
+     public List<String> getColumnNames() {
+         return Arrays.asList(names);
+     }
+ 
+     @Override
+     public int getRowCount() {
+         return data.length;
+     }
+ 
+     @Override
+     public int getColumnCount() {
+         return names.length;
+     }
+ 
+     @Override
+     public Object getValueAt(int row, int column) {
+         return data[row][column];
+     }
+ 
+     @Override
+     public String getColumnName(int column) {
+         return names[column];
+     }
+ 
+     @Override
+     public Class getColumnClass(int column) {
+         return getValueAt(0, column).getClass();
+     }
+ 
+     @Override
+     public boolean isCellEditable(int row, int column) {
+         return true;
+     }
+ 
+     @Override
+     public void setValueAt(Object value, int row, int column) {
+         if (value instanceof Double) {
+             data[row][column] = (Double) value;
+         }
+ 
+         fireTableCellUpdated(row, column);
+     }
+ 
+     public ObservableList<BarChart.Series> getBarChartData() {
+         if (bcData == null) {
+             bcData = FXCollections.<BarChart.Series>observableArrayList();
+             for (int row = 0; row < getRowCount(); row++) {
+                 ObservableList<BarChart.Data> series =
+                     FXCollections.<BarChart.Data>observableArrayList();
+                 for (int column = 0; column < getColumnCount(); column++) {
+                     series.add(new BarChart.Data(getColumnName(column),
+                                                  getValueAt(row, column)));
+                 }
+                 bcData.add(new BarChart.Series(series));
+             }
+         }
+         return bcData;
+     }
+ }
+@SwingInterop.java
+ /*
+  * Copyright (c) 2008, 2024, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.swing;
+ 
+ import java.awt.BorderLayout;
+ import java.awt.Color;
+ import java.awt.Component;
+ import java.awt.Dimension;
+ import java.text.DecimalFormat;
+-import javafx.application.Platform;
++import jfx2web.Platform;
+ import javafx.beans.value.ChangeListener;
+ import javafx.beans.value.ObservableValue;
+ import javafx.collections.FXCollections;
+ import javafx.collections.ObservableList;
+-import javafx.embed.swing.JFXPanel;
++import jfx2web.JFXPanel;
+ import javafx.event.ActionEvent;
+ import javafx.event.EventHandler;
+-import javafx.geometry.HPos;
+-import javafx.geometry.Insets;
+-import javafx.geometry.VPos;
+-import javafx.scene.Scene;
+-import javafx.scene.chart.BarChart;
+-import javafx.scene.chart.CategoryAxis;
+-import javafx.scene.chart.Chart;
+-import javafx.scene.chart.NumberAxis;
+-import javafx.scene.chart.XYChart;
+-import javafx.scene.control.Button;
+-import javafx.scene.control.Label;
+-import javafx.scene.control.TextField;
+-import javafx.scene.layout.ColumnConstraints;
+-import javafx.scene.layout.GridPane;
+-import javafx.scene.layout.Pane;
+-import javafx.scene.layout.Priority;
+-import javafx.scene.web.WebEngine;
+-import javafx.scene.web.WebView;
+-
++import jfx2web.HPos;
++import jfx2web.Insets;
++import jfx2web.VPos;
++import jfx2web.Scene;
++import jfx2web.BarChart;
++import jfx2web.CategoryAxis;
++import jfx2web.Chart;
++import jfx2web.NumberAxis;
++import jfx2web.XYChart;
++import jfx2web.Button;
++import jfx2web.Label;
++import jfx2web.TextField;
++import jfx2web.ColumnConstraints;
++import jfx2web.GridPane;
++import jfx2web.Pane;
++import jfx2web.Priority;
++import jfx2web.WebEngine;
++import jfx2web.WebView;
++
+ import javax.swing.JFrame;
+ import javax.swing.JLabel;
+ import javax.swing.JPanel;
+ import javax.swing.JScrollPane;
+ import javax.swing.JSplitPane;
+ import javax.swing.JTable;
+ import javax.swing.JTabbedPane;
+ import javax.swing.SwingUtilities;
+ import javax.swing.UIManager;
+ import javax.swing.event.TableModelEvent;
+ import javax.swing.event.TableModelListener;
+ import javax.swing.table.DefaultTableCellRenderer;
+ 
+ /**
+  * SwingInterop
+  *
+  * Note using the browser might require setting the properties
+  *  - http.proxyHost
+  *  - http.proxyPort
+  *
+  * e.g. -Dhttp.proxyHost=webcache.mydomain.com -Dhttp.proxyPort=8080
+  *
+  */
+ public class SwingInterop extends JPanel {
+ 
+     private static final int PANEL_WIDTH = 675;
+     private static final int PANEL_HEIGHT = 400;
+     private static final int TABLE_PANEL_HEIGHT = 100;
+     private static JFXPanel chartFxPanel;
+     private static JFXPanel browserFxPanel;
+     private static SampleTableModel tableModel;
+     private Chart chart;
+     private Pane browser;
+ 
+     void initUI() {
+         tableModel = new SampleTableModel();
+         // create javafx panel for charts
+         chartFxPanel = new JFXPanel();
+         chartFxPanel.setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
+ 
+         // create javafx panel for browser
+         browserFxPanel = new JFXPanel();
+ 
+         //create tabbed pane
+         JTabbedPane tabbedPane = new JTabbedPane();
+ 
+         //JTable
+         JTable table = new JTable(tableModel);
+         table.setAutoCreateRowSorter(true);
+         table.setGridColor(Color.DARK_GRAY);
+         DecimalFormatRenderer renderer = new DecimalFormatRenderer();
+         renderer.setHorizontalAlignment(JLabel.RIGHT);
+         for (int i = 0; i < table.getColumnCount(); i++) {
+             table.getColumnModel().getColumn(i).setCellRenderer(renderer);
+         }
+         JScrollPane tablePanel = new JScrollPane(table);
+         tablePanel.setPreferredSize(new Dimension(PANEL_WIDTH,
+                                                   TABLE_PANEL_HEIGHT));
+ 
+         JPanel chartTablePanel = new JPanel();
+         chartTablePanel.setLayout(new BorderLayout());
+ 
+         //Split pane that holds both chart and table
+         JSplitPane jsplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
+         jsplitPane.setTopComponent(chartTablePanel);
+         jsplitPane.setBottomComponent(tablePanel);
+         jsplitPane.setDividerLocation(410);
+         chartTablePanel.add(chartFxPanel, BorderLayout.CENTER);
+ 
+         tabbedPane.addTab("JavaFX Chart and Swing JTable", jsplitPane);
+         tabbedPane.addTab("Web Browser", browserFxPanel);
+ 
+         add(tabbedPane, BorderLayout.CENTER);
+ 
+         // create JavaFX scene
+         Platform.runLater(new Runnable() {
+             @Override
+             public void run() {
+                 createScene();
+             }
+         });
+     }
+ 
+     public static void main(String[] args) {
+         SwingUtilities.invokeLater(new Runnable() {
+ 
+             @Override
+             public void run() {
+                 try {
+                     final String ui =
+                         "com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel";
+                     UIManager.setLookAndFeel(ui);
+                 } catch (Exception e) {}
+ 
+                 JFrame frame = new JFrame("JavaFX in Swing");
+                 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ 
+                 SwingInterop app = new SwingInterop();
+                 app.initUI();
+ 
+                 frame.setContentPane(app);
+ 
+                 frame.pack();
+                 frame.setLocationRelativeTo(null);
+                 frame.setVisible(true);
+             }
+         });
+     }
+ 
+     private void createScene() {
+         chart = createBarChart();
+         chartFxPanel.setScene(new Scene(chart));
+         browser = createBrowser();
+         browserFxPanel.setScene(new Scene(browser));
+     }
+ 
+     private BarChart createBarChart() {
+         CategoryAxis xAxis = new CategoryAxis();
+         ObservableList<String> xCategories =
+             FXCollections.observableArrayList(tableModel.getColumnNames());
+         xAxis.setCategories(xCategories);
+         xAxis.setLabel("Year");
+ 
+         double tickUnit = tableModel.getTickUnit();
+ 
+         NumberAxis yAxis = new NumberAxis();
+         yAxis.setTickUnit(tickUnit);
+         yAxis.setLabel("Units Sold");
+ 
+         final BarChart bChart = new BarChart(xAxis, yAxis,
+                                              tableModel.getBarChartData());
+         final TableModelListener tableListener = (TableModelEvent e) -> {
+                 if (e.getType() == TableModelEvent.UPDATE) {
+                     final int row = e.getFirstRow();
+                     final int column = e.getColumn();
+                     final Object value =
+                         ((SampleTableModel) e.getSource()).getValueAt(row,
+                                                                       column);
+                     Platform.runLater(new Runnable() {
+                         @Override
+                         public void run() {
+                             XYChart.Series<String, Number> s =
+                                 (XYChart.Series<String, Number>)
+                                     bChart.getData().get(row);
+                             BarChart.Data data = s.getData().get(column);
+                             data.setYValue(value);
+                         }
+                     });
+                 }
+             };
+         tableModel.addTableModelListener(tableListener);
+         return bChart;
+     }
+ 
+     private Pane createBrowser() {
+         Double widthDouble = Double.valueOf(PANEL_WIDTH);
+         Double heightDouble = Double.valueOf(PANEL_HEIGHT);
+         WebView view = new WebView();
+         view.setMinSize(widthDouble, heightDouble);
+         view.setPrefSize(widthDouble, heightDouble);
+         final WebEngine eng = view.getEngine();
+         final String message = "Do you need to specify web proxy information?";
+         final Label warningLabel = new Label(message);
+         eng.load("http://www.oracle.com/us/index.html");
+ 
+         final ChangeListener<Number> handler =
+             (ObservableValue<? extends Number> observable,
+              Number oldValue, Number newValue) -> {
+                 if (warningLabel.isVisible()) {
+                     warningLabel.setVisible(false);
+                 }
+             };
+         eng.getLoadWorker().progressProperty().addListener(handler);
+ 
+         final String url = "http://www.oracle.com/us/index.html";
+         final TextField locationField = new TextField(url);
+         locationField.setMaxHeight(Double.MAX_VALUE);
+         Button goButton = new Button("Go");
+         goButton.setMinWidth(Button.USE_PREF_SIZE);
+         goButton.setDefaultButton(true);
+         EventHandler<ActionEvent> goAction = (ActionEvent event) -> {
+                 eng.load(locationField.getText().startsWith("http://") ?
+                          locationField.getText() :
+                          "http://" + locationField.getText());
+             };
+         goButton.setOnAction(goAction);
+         locationField.setOnAction(goAction);
+         final ChangeListener<String> webListener =
+             (ObservableValue<? extends String> observable,
+              String oldValue, String newValue) -> {
+                 locationField.setText(newValue);
+             };
+         eng.locationProperty().addListener(webListener);
+         GridPane grid = new GridPane();
+         grid.setPadding(new Insets(5));
+         grid.setVgap(5);
+         grid.setHgap(5);
+         GridPane.setConstraints(locationField, 0, 0, 1, 1,
+                                 HPos.CENTER, VPos.CENTER,
+                                 Priority.ALWAYS, Priority.SOMETIMES);
+         GridPane.setConstraints(goButton, 1, 0);
+         GridPane.setConstraints(view, 0, 1, 2, 1,
+                                 HPos.CENTER, VPos.CENTER,
+                                 Priority.ALWAYS, Priority.ALWAYS);
+         GridPane.setConstraints(warningLabel, 0, 2, 2, 1,
+                                 HPos.CENTER, VPos.CENTER,
+                                 Priority.ALWAYS, Priority.SOMETIMES);
+         grid.getColumnConstraints().addAll(
+                 new ColumnConstraints(widthDouble - 200, widthDouble - 200,
+                                       Double.MAX_VALUE, Priority.ALWAYS,
+                                       HPos.CENTER, true),
+                 new ColumnConstraints(40, 40, 40,
+                                       Priority.NEVER, HPos.CENTER, true));
+         grid.getChildren().addAll(locationField, goButton, warningLabel, view);
+         return grid;
+     }
+ 
+     private static class DecimalFormatRenderer extends DefaultTableCellRenderer {
+         private static final DecimalFormat formatter = new DecimalFormat("#.0");
+ 
+         @Override
+         public Component getTableCellRendererComponent(JTable table, Object value,
+                                                        boolean isSelected,
+                                                        boolean hasFocus,
+                                                        int row, int column) {
+             value = formatter.format((Number) value);
+             return super.getTableCellRendererComponent(table, value, isSelected,
+                                                        hasFocus, row, column);
+         }
+     }
+ }
+@SwingInteropService.java
+ /*
+  * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ package ensemble.samples.language.swing;
+ 
+ import javafx.beans.property.SimpleBooleanProperty;
+-import javafx.concurrent.Service;
+-import javafx.concurrent.Task;
+-
++import jfx2web.Service;
++import jfx2web.Task;
++
+ public class SwingInteropService extends Service<Process> {
+ 
+     SimpleBooleanProperty bp = new SimpleBooleanProperty(false);
+ 
+     @Override
+     protected Task createTask() {
+         return new SwingInteropTask();
+     }
+ 
+     @Override
+     protected void scheduled() {
+         bp.set(true);
+     }
+ 
+     @Override
+     protected void cancelled() {
+         bp.set(false);
+     }
+ 
+     @Override
+     protected void succeeded() {
+         bp.set(false);
+     }
+ 
+     @Override
+     protected void failed() {
+         bp.set(false);
+     }
+ }
+@SwingInteropTask.java
+ /*
+  * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ package ensemble.samples.language.swing;
+ 
+ import java.io.File;
+ import java.util.ArrayList;
+ import java.util.List;
+ 
+-import javafx.concurrent.Task;
+-
++import jfx2web.Task;
++
+ public class SwingInteropTask extends Task<Process> {
+ 
+     private Process proc = null;
+ 
+     public SwingInteropTask() {
+     }
+ 
+     @Override
+     protected Process call() throws Exception {
+         String home = System.getProperty("java.home");
+         String java = home + File.separator + "bin" + File.separator + "java";
+         String classpath = System.getProperty("java.class.path");
+         String className = SwingInterop.class.getCanonicalName();
+ 
+         List<String> command = new ArrayList<>();
+         command.add(java);
+         command.add("-cp");
+         command.add(classpath);
+         command.add(className);
+ 
+         ProcessBuilder pb = new ProcessBuilder(command);
+         proc = pb.start();
+         // Assuming there is little output to stdout, stderr
+         proc.waitFor();
+ 
+         return proc;
+     }
+ 
+     @Override
+     protected void cancelled() {
+         if (proc != null) {
+             proc.destroy();
+         }
+     }
+ }

@@ -1,0 +1,569 @@
+0
+@FXMLLoginDemoApp.java
+ /*
+  * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.fxml;
+ 
+ import java.io.InputStream;
+ import java.util.logging.Level;
+ import java.util.logging.Logger;
+ 
+-import javafx.application.Application;
+-import javafx.fxml.FXMLLoader;
+-import javafx.fxml.Initializable;
+-import javafx.fxml.JavaFXBuilderFactory;
+-import javafx.scene.Scene;
+-import javafx.scene.Group;
+-import javafx.scene.layout.AnchorPane;
+-import javafx.stage.Stage;
+-import javafx.scene.Parent;
+-
++import jfx2web.Application;
++import jfx2web.FXMLLoader;
++import jfx2web.Initializable;
++import jfx2web.JavaFXBuilderFactory;
++import jfx2web.Scene;
++import jfx2web.Group;
++import jfx2web.AnchorPane;
++import jfx2web.Stage;
++import jfx2web.Parent;
++
+ /**
+  * FXML-based Login screen sample
+  *
+  * @sampleName FXML Login Demo
+  * @preview preview.png
+  * @docUrl http://docs.oracle.com/javase/8/javafx/fxml-tutorial/why_use_fxml.htm#JFXMG137 JavaFX UI with FXML
+- * @see javafx.fxml.FXML
+- * @see javafx.fxml.FXMLLoader
+- * @see javafx.fxml.Initializable
+- * @see javafx.fxml.JavaFXBuilderFactory
++ * @see jfx2web.FXML
++ * @see jfx2web.FXMLLoader
++ * @see jfx2web.Initializable
++ * @see jfx2web.JavaFXBuilderFactory
+  * @embedded
+  *
+  * @related /Language/String Binding
+  */
+ 
+ public class FXMLLoginDemoApp extends Application {
+ 
+     private Group root = new Group();
+     private User loggedUser;
+     private final double MINIMUM_WINDOW_WIDTH = 390.0;
+     private final double MINIMUM_WINDOW_HEIGHT = 500.0;
+ 
+     public Parent createContent() {
+         gotoLogin();
+         return root;
+     }
+ 
+     @Override public void start(Stage primaryStage) throws Exception {
+         primaryStage.setResizable(false);
+         primaryStage.setScene(new Scene(createContent()));
+         primaryStage.show();
+     }
+ 
+     public static void main(String[] args) {
+         Application.launch(args);
+     }
+ 
+     public User getLoggedUser() {
+         return loggedUser;
+     }
+ 
+     public boolean userLogging(String userId, String password){
+         if (Authenticator.validate(userId, password)) {
+             loggedUser = User.of(userId);
+             gotoProfile();
+             return true;
+         } else {
+             return false;
+         }
+     }
+ 
+     void userLogout(){
+         loggedUser = null;
+         gotoLogin();
+     }
+ 
+     private void gotoProfile() {
+         try {
+             ProfileController profile =
+                 (ProfileController)replaceSceneContent("Profile.fxml");
+             profile.setApp(this);
+         } catch (Exception ex) {
+             Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);
+         }
+     }
+ 
+     private void gotoLogin() {
+         try {
+             LoginController login =
+                 (LoginController)replaceSceneContent("Login.fxml");
+             login.setApp(this);
+         } catch (Exception ex) {
+             Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);
+         }
+     }
+ 
+     private Initializable replaceSceneContent(String fxml) throws Exception {
+         FXMLLoader loader = new FXMLLoader();
+-        InputStream in = FXMLLoginDemoApp.class.getResourceAsStream(fxml);
++        InputStream in = jfx2web.Resources.stream(FXMLLoginDemoApp.class, fxml);
+         loader.setBuilderFactory(new JavaFXBuilderFactory());
+-        loader.setLocation(FXMLLoginDemoApp.class.getResource(fxml));
++        loader.setLocation(jfx2web.Resources.url(FXMLLoginDemoApp.class, fxml));
+         AnchorPane page;
+ 
+         try {
+             page = (AnchorPane) loader.load(in);
+         } finally {
+             in.close();
+         }
+         root.getChildren().removeAll();
+         root.getChildren().addAll(page);
+ 
+         return (Initializable)loader.getController();
+     }
+ }
+@Authenticator.java
+ /*
+  * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ package ensemble.samples.language.fxml;
+ 
+ import java.util.HashMap;
+ import java.util.Map;
+ 
+ public class Authenticator {
+     private static final Map<String, String> MAP = new HashMap<String, String>();
+     static {
+         MAP.put("demo", "demo");
+     }
+     public static boolean validate(String user, String password){
+         String validUserPassword = MAP.get(user);
+         return validUserPassword != null && validUserPassword.equals(password);
+     }
+ }
+@LoginController.java
+ /*
+  * Copyright (c) 2008, 2024, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.fxml;
+ 
+ import java.net.URL;
+ import java.util.ResourceBundle;
+ import javafx.event.ActionEvent;
+-import javafx.fxml.FXML;
+-import javafx.fxml.Initializable;
+-import javafx.scene.control.Button;
+-import javafx.scene.control.Label;
+-import javafx.scene.control.PasswordField;
+-import javafx.scene.control.TextField;
+-import javafx.scene.layout.AnchorPane;
+-
++import jfx2web.FXML;
++import jfx2web.Initializable;
++import jfx2web.Button;
++import jfx2web.Label;
++import jfx2web.PasswordField;
++import jfx2web.TextField;
++import jfx2web.AnchorPane;
++
+ /**
+  * Login Controller.
+  */
+ public class LoginController extends AnchorPane implements Initializable {
+ 
+     @FXML
+     TextField userId;
+     @FXML
+     PasswordField password;
+     @FXML
+     Button login;
+     @FXML
+     Label errorMessage;
+ 
+     private FXMLLoginDemoApp application;
+ 
+ 
+     public void setApp(FXMLLoginDemoApp application){
+         this.application = application;
+     }
+ 
+     @Override
+     public void initialize(URL location, ResourceBundle resources) {
+         errorMessage.setText("");
+         userId.setPromptText("demo");
+         password.setPromptText("demo");
+ 
+     }
+ 
+ 
+     public void processLogin(ActionEvent event) {
+         if (application == null){
+             // We are running in isolated FXML, possibly in Scene Builder.
+             // NO-OP.
+             errorMessage.setText("Hello " + userId.getText());
+         } else {
+             if (!application.userLogging(userId.getText(), password.getText())){
+                 errorMessage.setText("Username/Password is incorrect");
+             }
+         }
+     }
+ }
+@ProfileController.java
+ /*
+  * Copyright (c) 2008, 2024, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.fxml;
+ 
+ import java.net.URL;
+ import java.util.ResourceBundle;
+-import javafx.animation.FadeTransition;
++import jfx2web.FadeTransition;
+ import javafx.event.ActionEvent;
+-import javafx.fxml.FXML;
+-import javafx.fxml.Initializable;
+-import javafx.scene.control.Button;
+-import javafx.scene.control.CheckBox;
+-import javafx.scene.control.Hyperlink;
+-import javafx.scene.control.Label;
+-import javafx.scene.control.TextArea;
+-import javafx.scene.control.TextField;
+-import javafx.scene.layout.AnchorPane;
++import jfx2web.FXML;
++import jfx2web.Initializable;
++import jfx2web.Button;
++import jfx2web.CheckBox;
++import jfx2web.Hyperlink;
++import jfx2web.Label;
++import jfx2web.TextArea;
++import jfx2web.TextField;
++import jfx2web.AnchorPane;
+ import javafx.util.Duration;
+ 
+ /**
+  * Profile Controller.
+  */
+ public class ProfileController extends AnchorPane implements Initializable {
+ 
+     @FXML
+     private TextField user;
+     @FXML
+     private TextField phone;
+     @FXML
+     private TextField email;
+     @FXML
+     private TextArea address;
+     @FXML
+     private CheckBox subscribed;
+     @FXML
+     private Hyperlink logout;
+     @FXML
+     private Button save;
+ 
+     @FXML
+     private Label success;
+ 
+     private FXMLLoginDemoApp application;
+ 
+     public void setApp(FXMLLoginDemoApp application){
+         this.application = application;
+         User loggedUser = application.getLoggedUser();
+         user.setText(loggedUser.getId());
+         email.setText(loggedUser.getEmail());
+         phone.setText(loggedUser.getPhone());
+         if (loggedUser.getAddress() != null) {
+             address.setText(loggedUser.getAddress());
+         }
+         subscribed.setSelected(loggedUser.isSubscribed());
+         success.setOpacity(0);
+     }
+ 
+     @Override
+     public void initialize(URL location, ResourceBundle resources) {
+     }
+ 
+     public void processLogout(ActionEvent event) {
+         if (application == null){
+             // We are running in isolated FXML, possibly in Scene Builder.
+             // NO-OP.
+             return;
+         }
+ 
+         application.userLogout();
+     }
+ 
+     public void saveProfile(ActionEvent event) {
+         if (application == null){
+             // We are running in isolated FXML, possibly in Scene Builder.
+             // NO-OP.
+             animateMessage();
+             return;
+         }
+         User loggedUser = application.getLoggedUser();
+         loggedUser.setEmail(email.getText());
+         loggedUser.setPhone(phone.getText());
+         loggedUser.setSubscribed(subscribed.isSelected());
+         loggedUser.setAddress(address.getText());
+         animateMessage();
+     }
+ 
+     public void resetProfile(ActionEvent event){
+         if (application == null){
+             return;
+         }
+         email.setText("");
+         phone.setText("");
+         subscribed.setSelected(false);
+         address.setText("");
+         success.setOpacity(0.0);
+ 
+     }
+ 
+     private void animateMessage() {
+         FadeTransition ft = new FadeTransition(Duration.millis(1000), success);
+         ft.setFromValue(0.0);
+         ft.setToValue(1);
+         ft.play();
+     }
+ }
+@User.java
+ /*
+  * Copyright (c) 2008, 2014, Oracle and/or its affiliates.
+  * All rights reserved. Use is subject to license terms.
+  *
+  * This file is available and licensed under the following license:
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  *  - Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *  - Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the distribution.
+  *  - Neither the name of Oracle Corporation nor the names of its
+  *    contributors may be used to endorse or promote products derived
+  *    from this software without specific prior written permission.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+ package ensemble.samples.language.fxml;
+ 
+ import java.util.HashMap;
+ import java.util.Map;
+ 
+ public class User {
+ 
+     private static final Map<String, User> USERS = new HashMap<String, User>();
+ 
+     public static User of(String id) {
+         User user = USERS.get(id);
+         if (user == null) {
+             user = new User(id);
+             USERS.put(id, user);
+         }
+         return user;
+     }
+ 
+     private User(String id) {
+         this.id = id;
+     }
+     private String id;
+ 
+     public String getId() {
+         return id;
+     }
+     private String email = "";
+     private String phone = "";
+     private boolean subscribed;
+     private String address = "";
+ 
+     /**
+      * @return the email
+      */
+     public String getEmail() {
+         return email;
+     }
+ 
+     /**
+      * @param email the email to set
+      */
+     public void setEmail(String email) {
+         this.email = email;
+     }
+ 
+     /**
+      * @return the phone
+      */
+     public String getPhone() {
+         return phone;
+     }
+ 
+     /**
+      * @param phone the phone to set
+      */
+     public void setPhone(String phone) {
+         this.phone = phone;
+     }
+ 
+     /**
+      * @return the subscribed
+      */
+     public boolean isSubscribed() {
+         return subscribed;
+     }
+ 
+     /**
+      * @param subscribed the subscribed to set
+      */
+     public void setSubscribed(boolean subscribed) {
+         this.subscribed = subscribed;
+     }
+ 
+     /**
+      * @return the address
+      */
+     public String getAddress() {
+         return address;
+     }
+ 
+     /**
+      * @param address the address to set
+      */
+     public void setAddress(String address) {
+         this.address = address;
+     }
+ }
