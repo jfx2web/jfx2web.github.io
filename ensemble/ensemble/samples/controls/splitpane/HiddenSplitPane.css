@@ -1,0 +1,28 @@
+.rounded {
+    border-style: solid;
+    border-color: #1e90ff;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    border-width: 2px;
+    --fx-border-top: 2px;
+    --fx-border-right: 2px;
+    --fx-border-bottom: 2px;
+    --fx-border-left: 2px;
+    border-radius: 15px;
+    padding: 20px;
+}
+#hiddenSplitter {
+    background: none;
+    box-shadow: none;
+    padding: 10px;
+}
+#hiddenSplitter *.split-pane-divider,
+        #hiddenSplitter *.vertical-grabber,
+        #hiddenSplitter *.horizontal-grabber {
+    background: none;
+    box-shadow: none;
+    border-color: transparent;
+    padding: 5px;
+}

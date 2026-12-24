@@ -1,0 +1,6 @@
+.default-color0.chart-bubble {
+    background: radial-gradient(80% 80% at 50% 50%, #ff1f1fb3, #b30000b3);
+}
+.default-color1.chart-bubble {
+    background: radial-gradient(80% 80% at 50% 50%, #1f1fffb3, #0000d1b3);
+}

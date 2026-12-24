@@ -1,0 +1,13 @@
+.chart-pie:hover {
+    border-style: solid;
+    border-color: #ff0000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    border-width: 2px;
+    --fx-border-top: 2px;
+    --fx-border-right: 2px;
+    --fx-border-bottom: 2px;
+    --fx-border-left: 2px;
+}

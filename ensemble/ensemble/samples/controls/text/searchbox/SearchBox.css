@@ -1,0 +1,40 @@
+.search-box .text-field {
+    background-image: linear-gradient(#ffffff, #ffffff);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: 1px 1px;
+    background-size: calc(100% - 2px) calc(100% - 2px);
+    border-radius: 15px;
+    padding: 0 5px 0 0;
+    border-image-source: url("../../../shared-resources/search-box.png");
+    border-image-slice: 12 12 12 22 fill;
+    border-image-width: 12px 12px 12px 22px;
+    border-style: solid;
+    border-width: 12px 12px 12px 22px;
+    border-image-repeat: stretch;
+    font-size: 13px;
+    border-width: 3px 12px 1px 22px;
+    box-shadow: none;
+}
+.search-box .text-field::placeholder {
+    color: #808080;
+}
+.search-box .text-field:focus-within {
+    background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(var(--fx-focus-color), var(--fx-focus-color));
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: 1px 1px, 0 0;
+    background-size: calc(100% - 2px) calc(100% - 2px), 100% 100%;
+    border-radius: 14.4px;
+    box-shadow: 0 0 0 1.4px var(--fx-focus-color);
+}
+.search-box .button {
+    background: none;
+    box-shadow: none;
+    background-image: url("../../../shared-resources/search-clear.png");
+    background-size: auto;
+}
+.search-box .button:hover {
+    background-image: url("../../../shared-resources/search-clear-over.png");
+    background-size: auto;
+}

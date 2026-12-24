@@ -1,0 +1,105 @@
+.background {
+    background-image: url('../../shared-resources/fxmldemoImages/CoarseGrid.png');
+    background-repeat: repeat;
+    background-image: radial-gradient(closest-side at 50% 0%, #728394e6, #ffffff00), linear-gradient(to bottom, #20262b, #191d22), linear-gradient(to bottom, #38424b 0%, #1f2429 20%, #191d22 100%);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-size: auto;
+}
+.top-segment {
+    background-image: linear-gradient(#ffffff0d, #ffffff0d);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border-style: solid;
+    border-color: #00000000 #00000000 #ffffff14 #00000000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    border-width: 1px;
+    --fx-border-top: 1px;
+    --fx-border-right: 1px;
+    --fx-border-bottom: 1px;
+    --fx-border-left: 1px;
+}
+.label {
+    font-family: "Arial";
+    font-size: 14px;
+    color: #ffffff66;
+    filter: drop-shadow(0 1px 0 #00000099);
+}
+.profileTitle {
+    font-size: 18px;
+}
+.hyperlink {
+    font-family: "Arial";
+    font-size: 18px;
+    color: #ffffff66;
+    filter: drop-shadow(0 1px 0 #00000099);
+    border-width: 0;
+    --fx-border-top: 0;
+    --fx-border-right: 0;
+    --fx-border-bottom: 0;
+    --fx-border-left: 0;
+}
+.hyperlink:focus-within {
+    color: #ffffff99;
+}
+.check-box .box {
+    background-image: var(--fx-body-color), var(--fx-inner-border), linear-gradient(var(--fx-outer-border), var(--fx-outer-border)), linear-gradient(#000000, #000000), linear-gradient(#ffffff1a, #ffffff1a);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: 2px 2px, 1px 1px, 0 0, 0 0, 0 0;
+    background-size: calc(100% - 4px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), 100% 100%, 100% 100%, 100% 100%;
+    box-shadow: 0 0 0 1.4px #000000, 1.6px 2px 0 0 #ffffff1a, inset 0 0 0 1px var(--fx-outer-border);
+}
+.check-box:focus-within .box {
+    background-image: linear-gradient(#ffffff, #ffffff), var(--fx-inner-border), linear-gradient(var(--fx-outer-border), var(--fx-outer-border)), linear-gradient(#000000cc, #000000cc), linear-gradient(#ffffff26, #ffffff26);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.button .text {
+    filter: drop-shadow(0 -1px 0 #000000cc);
+}
+.button {
+    background-image: radial-gradient(closest-side at 50% 0%, #878e94e6, #ffffff00), linear-gradient(to bottom, #242a2e, #23282e), linear-gradient(to bottom, #4a5661 0%, #1f2429 20%, #1f242a 100%), linear-gradient(#090a0c, #090a0c), linear-gradient(#000000cc, #000000cc), linear-gradient(#ffffff14, #ffffff14);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border-radius: 7px;
+    background-position: 0 0, 2px 2px, 1px 1px, 0 0, 0 0, 0 0;
+    background-size: 100% 100%, calc(100% - 4px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), 100% 100%, 100% 100%, 100% 100%;
+    font-family: "Arial";
+    font-size: 26px;
+    color: linear-gradient(to bottom, #ffffff, #d0d0d0);
+    padding: 10px 20px 10px 20px;
+    box-shadow: 0 0 0 3px #000000cc, 3px 4px 0 0 #ffffff14, inset 0 0 0 1px #090a0c;
+}
+.button:focus-within, .button:hover {
+    background-image: radial-gradient(closest-side at 50% 0%, #878e94e6, #ffffff00), linear-gradient(to bottom, #3f4950, #23282e), linear-gradient(to bottom, #4a5661 0%, #1f2429 20%, #1f242a 100%), linear-gradient(#090a0c, #090a0c), linear-gradient(#000000cc, #000000cc), linear-gradient(#ffffff14, #ffffff14);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.text-field, .text-area {
+    font-size: 18px;
+    background-image: linear-gradient(#dae2e0, #dae2e0), linear-gradient(to bottom, #00000080, #000000cc 50%), linear-gradient(#ffffff4d, #ffffff4d);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: 1.5px 1.5px, 0 0, 0 0;
+    background-size: calc(100% - 3px) calc(100% - 3px), 100% 100%, 100% 100%;
+    border-radius: 6px;
+    padding: 6px 10px 4px 10px;
+    box-shadow: inset 0 2px 5px #000000cc;
+    font-family: "Arial";
+    box-shadow: 0 1px 0 0 #ffffff4d;
+}
+.text-area {
+    padding: 6px 5px 6px 5px;
+}
+.text-field:focus-within, .text-area:focus-within {
+    background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(#00000066, #00000066), linear-gradient(#ebebeb80, #ebebeb80);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.text-field:focus-within::placeholder, .text-area:focus-within::placeholder {
+    color: #808080;
+}

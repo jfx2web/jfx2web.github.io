@@ -1,0 +1,7 @@
+prp
+.claude
+CLAUDE.md
+target/
+*.log
+*.key
+*.pem

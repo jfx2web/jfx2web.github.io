@@ -1,0 +1,13 @@
+.series0.chart-area-symbol {
+    background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(#000000, #000000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.series0.chart-series-area-line {
+    stroke: #000000;
+    --fx-stroke: #000000;
+}
+.series0.chart-series-area-fill {
+    fill: transparent;
+    --fx-fill-gradient: linear-gradient(to bottom, #ff0000, #fff000 50%, #00d8ff 80%, #0984df);
+}

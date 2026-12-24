@@ -1,0 +1,649 @@
+.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: 0 0;
+    background-size: 100% 100%;
+    border-radius: 0;
+    box-shadow: none;
+}
+.data0.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data1.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data2.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data3.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data4.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data5.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data6.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data7.chart-bar {
+    background-image: linear-gradient(#69de01, #69de01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data8.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data9.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data10.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data11.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data12.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data13.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data14.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data15.chart-bar {
+    background-image: linear-gradient(#75e101, #75e101);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data16.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data17.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data18.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data19.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data20.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data21.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data22.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data23.chart-bar {
+    background-image: linear-gradient(#86e701, #86e701);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data24.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data25.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data26.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data27.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data28.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data29.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data30.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data31.chart-bar {
+    background-image: linear-gradient(#9aee01, #9aee01);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data32.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data33.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data34.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data35.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data36.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data37.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data38.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data39.chart-bar {
+    background-image: linear-gradient(#b0f000, #b0f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data40.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data41.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data42.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data43.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data44.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data45.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data46.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data47.chart-bar {
+    background-image: linear-gradient(#c6f000, #c6f000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data48.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data49.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data50.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data51.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data52.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data53.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data54.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data55.chart-bar {
+    background-image: linear-gradient(#dbf000, #dbf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data56.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data57.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data58.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data59.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data60.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data61.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data62.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data63.chart-bar {
+    background-image: linear-gradient(#edf000, #edf000);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data64.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data65.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data66.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data67.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data68.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data69.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data70.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data71.chart-bar {
+    background-image: linear-gradient(#fbf002, #fbf002);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data72.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data73.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data74.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data75.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data76.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data77.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data78.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data79.chart-bar {
+    background-image: linear-gradient(#ffe500, #ffe500);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data80.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data81.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data82.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data83.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data84.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data85.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data86.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data87.chart-bar {
+    background-image: linear-gradient(#ffca00, #ffca00);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data88.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data89.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data90.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data91.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data92.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data93.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data94.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data95.chart-bar {
+    background-image: linear-gradient(#ffa700, #ffa700);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data96.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data97.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data98.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data99.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data100.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data101.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data102.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data103.chart-bar {
+    background-image: linear-gradient(#ff8100, #ff8100);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data104.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data105.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data106.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data107.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data108.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data109.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data110.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data111.chart-bar {
+    background-image: linear-gradient(#ff5900, #ff5900);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data112.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data113.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data114.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data115.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data116.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data117.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data118.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data119.chart-bar {
+    background-image: linear-gradient(#ff3400, #ff3400);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data120.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data121.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data122.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data123.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data124.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data125.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data126.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.data127.chart-bar {
+    background-image: linear-gradient(#ff1600, #ff1600);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jfx2web demos: JavaFX's components in the browser</title>
+<meta name="description" content="JavaFX's components and look for the browser, in Java. Demos to open.">
+<link rel="icon" href="logo.svg">
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; color: #1c2430; background: #f7f8fa; max-width: 880px; margin: 0 auto; padding: 32px 16px }
+header { display: flex; gap: 16px; align-items: center }
+h1 { margin: 0; font-size: 28px } h2 { margin-top: 32px; font-size: 20px }
+a { color: #00707f }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; padding: 0; list-style: none }
+.cards li { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 12px 16px }
+.cards a { font-weight: 600 }
+img.wide { width: 100%; height: auto; border-radius: 8px; border: 1px solid #d9dee5 }
+footer { margin-top: 32px; font-size: 14px; color: #4a5565 }
+</style>
+</head>
+<body>
+<header><img src="logo.svg" width="64" height="64" alt=""><div><h1>jfx2web</h1>JavaFX's components and look for the browser, in Java</div></header>
+<p>Every page here is Java, compiled to JavaScript with <a href="https://teavm.org">TeaVM</a>. The project is young, and we have tested the pages only in Chrome. What it is, and what it is not, is on the <a href="https://github.com/jfx2web">project page</a>.</p>
+<h2>Ensemble, the demo app of JavaFX</h2>
+<p><a href="ensemble/"><img class="wide" src="ensemble.png" width="1200" height="900" alt="Nine Ensemble samples in Chrome: stopwatch, puzzle, picture shelf, three charts, calculator, clock, coloured circles"></a></p>
+<p><a href="ensemble/"><strong>Open Ensemble</strong></a> (about 680 KB compressed, all samples in one program). Only the imports of the samples were changed. Of the 129 samples in it, 7 still look different from JavaFX. Some to begin with:</p>
+<ul class="cards">
+<li><a href="ensemble/?sample=graphics2d/stopwatch">Stopwatch</a></li>
+<li><a href="ensemble/?sample=graphics2d/digitalclock">Digital clock</a></li>
+<li><a href="ensemble/?sample=graphics2d/puzzle">Puzzle</a></li>
+<li><a href="ensemble/?sample=graphics2d/displayshelf">Picture shelf</a></li>
+<li><a href="ensemble/?sample=graphics2d/gauge">Gauge</a></li>
+<li><a href="ensemble/?sample=graphics2d/calc">Calculator</a></li>
+<li><a href="ensemble/?sample=charts/pie/chart">Pie chart</a></li>
+<li><a href="ensemble/?sample=charts/bar/chart">Bar chart</a></li>
+<li><a href="ensemble/?sample=charts/area/chart">Area chart</a></li>
+<li><a href="ensemble/?sample=controls/treetableview">Tree table</a></li>
+<li><a href="ensemble/?sample=graphics2d/colorfulcircles">Colourful circles</a></li>
+</ul>
+<h2>Small demos</h2>
+<ul class="cards">
+<li><a href="demos/hello.html">Hello world</a><br>96 KB compressed</li>
+<li><a href="demos/gallery.html">Controls</a><br>and <a href="demos/gallery.html?base=3a3f44">the same in dark</a></li>
+<li><a href="demos/data.html">Lists, tables, trees</a><br>one list has 100,000 rows</li>
+<li><a href="demos/charts.html">Charts</a></li>
+<li><a href="demos/fields.html">Fields</a><br>date, number, colour, text editor</li>
+<li><a href="demos/popups.html">Menus and dialogs</a></li>
+<li><a href="demos/more.html">Tree table, web view, media, files</a></li>
+<li><a href="demos/graphics2.html">Shapes, effects, animation</a></li>
+<li><a href="demos/tasks.html">Task list</a></li>
+</ul>
+<h2>Four ways to write one page</h2>
+<p><a href="mixed/">One HTML page</a> with HTML from the server (luvml), a Vue template (luvue), a view in Java (luvtea) and JavaFX controls (jfx2web).</p>
+<footer>
+<p>Inspired by <a href="https://webfx.dev">WebFX</a> by Bruno Salmon, and made possible by <a href="https://teavm.org">TeaVM</a> by Alexey Andreev. Not affiliated with Oracle, OpenJFX, WebFX or TeaVM.</p>
+<p>Licences: see <a href="NOTICE.txt">NOTICE</a>. Source: <a href="https://github.com/jfx2web">github.com/jfx2web</a>.</p>
+</footer>
+</body>
+</html>

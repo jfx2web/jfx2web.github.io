@@ -1,0 +1,13 @@
+.chart-series-line {
+    stroke: #000000;
+    --fx-stroke: #000000;
+    stroke-width: 0.5px;
+    --fx-stroke-width: 0.5px;
+    filter: none;
+}
+.series1.chart-series-line {
+    stroke: #ff0000;
+    --fx-stroke: #ff0000;
+    stroke-width: 2px;
+    --fx-stroke-width: 2px;
+}

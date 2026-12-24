@@ -1,0 +1,61 @@
+.chart {
+    background-image: url("../../../shared-resources/Curve-fitted-background.png");
+    padding: 15px 25px 15px 15px;
+    background-size: auto;
+}
+.chart-plot-background {
+    background-image: url("../../../shared-resources/Curve-fitted-graph-gridlines.png"), url("../../../shared-resources/Curve-fitted-chart-background.png");
+    background-size: auto, cover;
+    background-repeat: repeat, no-repeat;
+    background-position: 0% 100%, 0% 0%;
+    border-style: solid;
+    border-color: #000000 #000000 #00000000 #00000000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    background-color: #ff0000;
+}
+.chart-area-symbol {
+    background-image: linear-gradient(#ffffff, #ffffff);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+.chart-series-area-line {
+    stroke: #ffffff;
+    --fx-stroke: #ffffff;
+    stroke-width: 2px;
+    --fx-stroke-width: 2px;
+}
+.chart-series-area-fill {
+    fill: transparent;
+    --fx-fill-gradient: linear-gradient(to right, #ffffff, #ffffff00);
+    mix-blend-mode: overlay;
+}
+.axis {
+    --fx-tick-mark: none;
+    --fx-minor-tick-mark: none;
+    border-style: solid;
+    border-color: #00000000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    --fx-tick-label-fill: #ffffff;
+}
+.axis[data-fx~="bottom"] {
+    border-style: solid;
+    border-color: #000000 #00000000 #00000000 #00000000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+}
+.axis[data-fx~="left"] {
+    border-style: solid;
+    border-color: #00000000 #000000 #00000000 #00000000;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+}

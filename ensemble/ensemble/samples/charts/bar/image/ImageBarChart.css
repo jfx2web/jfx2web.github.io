@@ -1,0 +1,29 @@
+.chart {
+    font-size: 0.9em;
+}
+.chart-bar {
+    border-style: solid;
+    border-color: #00a8ff4d #00a8ff4d #00000000 #00a8ff4d;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+    border-radius: 0;
+    background-position: center bottom;
+    background-repeat: no-repeat space;
+    background-image: url("van-s.png");
+    background-size: auto;
+    background-color: #00a8ff0d;
+}
+.data0.chart-bar {
+    background-image: url("suv-s.png");
+    background-size: auto;
+}
+.data1.chart-bar {
+    background-image: url("sedan-s.png");
+    background-size: auto;
+}
+.data2.chart-bar {
+    background-image: url("truck-s.png");
+    background-size: auto;
+}

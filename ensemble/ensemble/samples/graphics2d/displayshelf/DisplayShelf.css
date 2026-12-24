@@ -1,0 +1,57 @@
+#displayshelf {
+    background-image: linear-gradient(to bottom, #000000 60px, #141414 60.1%, #000000 100%);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+#display-scrollbar {
+    --fx-base: #202020;
+    --fx-accent: #0096c9;
+    --fx-default-button: #abd8ed;
+    --fx-focus-color: #039ed3;
+    --fx-faint-focus-color: #039ed322;
+    --fx-control-inner-background: #8b8b8b;
+    --fx-control-inner-background-alt: #888888;
+    --fx-text-inner-color: #000000;
+    --fx-hover-base: #3b3b3b;
+    --fx-pressed-base: #1f1f1f;
+    --fx-selection-bar: #0096c9;
+    --fx-selection-bar-non-focused: #d3d3d3;
+    --fx-selection-bar-text: #ffffff;
+    --fx-dark-text-color: #000000;
+    --fx-mid-text-color: #333333;
+    --fx-light-text-color: #ffffff;
+    --fx-background: #434343;
+    --fx-text-background-color: #ffffff;
+    --fx-text-box-border: #343434;
+    --fx-shadow-highlight-color: #ffffff12;
+    --fx-color: #202020;
+    --fx-box-border: #000000;
+    --fx-outer-border: #1c1c1c;
+    --fx-text-base-color: #ffffff;
+    --fx-mark-color: #ffffff;
+    --fx-mark-highlight-color: #8b8b8b;
+    --fx-inner-border: linear-gradient(to bottom, #444444, #333333);
+    --fx-inner-border-horizontal: linear-gradient(to right, #6a6a6a, #1f1f1f);
+    --fx-inner-border-bottomup: linear-gradient(to top, #6a6a6a, #1f1f1f);
+    --fx-body-color: linear-gradient(to bottom, #2b2b2b, #1e1e1e);
+    --fx-body-color-bottomup: linear-gradient(to top, #2d2d2d, #1f1f1f);
+    --fx-body-color-to-right: linear-gradient(to right, #2d2d2d, #1f1f1f);
+    --fx-top-color: #2d2d2d;
+    --fx-top-color-light: #4d4d4d;
+    background-color: #434343;
+    --fx-background: #4f4747;
+    --fx-text-background-color: #ffffff;
+    --fx-text-box-border: #413a3a;
+    --fx-shadow-highlight-color: #ffffff12;
+    border-style: solid;
+    border-color: #707576;
+    border-top-width: var(--fx-border-top, 1px);
+    border-right-width: var(--fx-border-right, 1px);
+    border-bottom-width: var(--fx-border-bottom, 1px);
+    border-left-width: var(--fx-border-left, 1px);
+}
+#display-scrollbar .thumb {
+    background-image: linear-gradient(#707576, #707576);
+    background-repeat: no-repeat;
+    background-color: transparent;
+}

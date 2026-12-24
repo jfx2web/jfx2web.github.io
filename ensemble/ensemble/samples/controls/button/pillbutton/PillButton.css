@@ -1,0 +1,46 @@
+.toggle-button.left-pill {
+    border-radius: 3px 0 0 3px;
+    background-position: 2px 2px, 1px 1px, 0 0, 0 0;
+    background-size: calc(100% - 4px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), 100% 100%, 100% 100%;
+    padding: 0.333333em 0.666667em 0.333333em 0.75em;
+}
+.toggle-button.center-pill {
+    border-radius: 0;
+    background-position: 1px 2px, 0 1px, 0 0, 0 0;
+    background-size: calc(100% - 3px) calc(100% - 4px), calc(100% - 1px) calc(100% - 2px), 100% 100%, 100% 100%;
+}
+.toggle-button.right-pill {
+    border-radius: 0 3px 3px 0;
+    background-position: 1px 2px, 0 1px, 0 0, 0 0;
+    background-size: calc(100% - 3px) calc(100% - 4px), calc(100% - 1px) calc(100% - 2px), 100% 100%, 100% 100%;
+}
+.toggle-button.left-pill:focus-within {
+    background-position: 2.6px 2.6px, 0 0, 2px 2px, 1px 1px, 0 0;
+    background-size: calc(100% - 5.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 4px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), 100% 100%;
+    border-radius: 3px 0 0 3px;
+}
+.toggle-button.center-pill:focus-within {
+    background-position: 1.6px 2.6px, 0 0, 1px 2px, 0 1px, 0 0;
+    background-size: calc(100% - 4.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 3px) calc(100% - 4px), calc(100% - 1px) calc(100% - 2px), 100% 100%;
+    border-radius: 0;
+}
+.toggle-button.right-pill:focus-within {
+    background-position: 1.6px 2.6px, 0 0, 1px 2px, 0 1px, 0 0;
+    background-size: calc(100% - 4.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 3px) calc(100% - 4px), calc(100% - 1px) calc(100% - 2px), 100% 100%;
+    border-radius: 0 3px 3px 0;
+}
+.toggle-button[data-fx~="selected"].left-pill:focus-within {
+    background-position: 2.6px 2.6px, 0 0, 1px 1px, 0 0;
+    background-size: calc(100% - 5.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 2px) calc(100% - 2px), 100% 100%;
+    border-radius: 3px 0 0 3px;
+}
+.toggle-button[data-fx~="selected"].center-pill:focus-within {
+    background-position: 1.6px 2.6px, 0 0, 0 1px, 0 0;
+    background-size: calc(100% - 4.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 1px) calc(100% - 2px), 100% 100%;
+    border-radius: 0;
+}
+.toggle-button[data-fx~="selected"].right-pill:focus-within {
+    background-position: 1.6px 2.6px, 0 0, 0 1px, 0 0;
+    background-size: calc(100% - 4.2px) calc(100% - 5.2px), 100% 100%, calc(100% - 1px) calc(100% - 2px), 100% 100%;
+    border-radius: 0 3px 3px 0;
+}
