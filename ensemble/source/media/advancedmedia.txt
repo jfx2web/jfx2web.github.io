@@ -1,4 +1,4 @@
-153195
+156316
 @AdvancedMediaApp.java
  /*
   * Copyright (c) 2008, 2018, Oracle and/or its affiliates.
@@ -33,30 +33,21 @@
   */
  package ensemble.samples.media.advancedmedia;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.media.Media;
--import javafx.scene.media.MediaPlayer;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Media;
-+import jfx2web.MediaPlayer;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.media.Media;
+ import javafx.scene.media.MediaPlayer;
+ import javafx.stage.Stage;
+ 
  /**
   * An advanced media player with controls for play/pause, seek, and volume.
   *
   * @sampleName Advanced Media
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/media-tutorial/overview.htm#JFXMD101 Using JavaFX Media
-- * @see javafx.scene.media.Media
-- * @see javafx.scene.media.MediaPlayer
-+ * @see jfx2web.Media
-+ * @see jfx2web.MediaPlayer
+  * @see javafx.scene.media.Media
+  * @see javafx.scene.media.MediaPlayer
   * @conditionalFeatures WEB, MEDIA
   *
   * @related /Media/Alpha Media Player
@@ -135,8 +126,7 @@
   */
  package ensemble.samples.media.advancedmedia;
  
--import javafx.application.Platform;
-+import jfx2web.Platform;
+ import javafx.application.Platform;
  import javafx.beans.Observable;
  import javafx.beans.property.DoubleProperty;
  import javafx.beans.property.ReadOnlyBooleanProperty;
@@ -144,40 +134,23 @@
  import javafx.beans.value.ObservableValue;
  import javafx.event.ActionEvent;
  import javafx.event.EventHandler;
--import javafx.geometry.Insets;
--import javafx.geometry.Pos;
--import javafx.scene.Scene;
--import javafx.scene.control.Button;
--import javafx.scene.control.Control;
--import javafx.scene.control.Label;
--import javafx.scene.control.Slider;
--import javafx.scene.image.Image;
--import javafx.scene.image.ImageView;
--import javafx.scene.layout.BorderPane;
--import javafx.scene.layout.HBox;
--import javafx.scene.layout.Pane;
--import javafx.scene.layout.Priority;
--import javafx.scene.layout.Region;
--import javafx.scene.media.MediaPlayer;
--import javafx.scene.media.MediaView;
--import javafx.stage.Stage;
-+import jfx2web.Insets;
-+import jfx2web.Pos;
-+import jfx2web.Scene;
-+import jfx2web.Button;
-+import jfx2web.Control;
-+import jfx2web.Label;
-+import jfx2web.Slider;
-+import jfx2web.Image;
-+import jfx2web.ImageView;
-+import jfx2web.BorderPane;
-+import jfx2web.HBox;
-+import jfx2web.Pane;
-+import jfx2web.Priority;
-+import jfx2web.Region;
-+import jfx2web.MediaPlayer;
-+import jfx2web.MediaView;
-+import jfx2web.Stage;
+ import javafx.geometry.Insets;
+ import javafx.geometry.Pos;
+ import javafx.scene.Scene;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.Control;
+ import javafx.scene.control.Label;
+ import javafx.scene.control.Slider;
+ import javafx.scene.image.Image;
+ import javafx.scene.image.ImageView;
+ import javafx.scene.layout.BorderPane;
+ import javafx.scene.layout.HBox;
+ import javafx.scene.layout.Pane;
+ import javafx.scene.layout.Priority;
+ import javafx.scene.layout.Region;
+ import javafx.scene.media.MediaPlayer;
+ import javafx.scene.media.MediaView;
+ import javafx.stage.Stage;
  import javafx.util.Duration;
  
  public class MediaControl extends BorderPane {
@@ -259,10 +232,8 @@
  
          String PLAY  = "/ensemble/samples/shared-resources/playbutton.png";
          String PAUSE = "/ensemble/samples/shared-resources/pausebutton.png";
--        Image PlayButton  = new Image(getClass().getResourceAsStream(PLAY));
--        Image PauseButton = new Image(getClass().getResourceAsStream(PAUSE));
-+        Image PlayButton  = new Image(jfx2web.Resources.address(getClass(), PLAY));
-+        Image PauseButton = new Image(jfx2web.Resources.address(getClass(), PAUSE));
+         Image PlayButton  = new Image(getClass().getResourceAsStream(PLAY));
+         Image PauseButton = new Image(getClass().getResourceAsStream(PAUSE));
          ImageView imageViewPlay  = new ImageView(PlayButton);
          ImageView imageViewPause = new ImageView(PauseButton);
          playButton.setGraphic(imageViewPlay);

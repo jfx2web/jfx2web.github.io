@@ -1,4 +1,4 @@
-106704
+108739
 @FireworksApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,16 +33,11 @@
   */
  package ensemble.samples.graphics2d.canvas;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that demonstrates how to draw and paint shapes, apply visual
   * effects, blend colors in overlapping objects, and animate objects.
@@ -50,24 +45,15 @@
   * @sampleName Canvas Fireworks
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/graphics-tutorial/canvas.htm#JFXGR214 Using JavaFX Canvas
-- * @see javafx.scene.canvas.Canvas
-- * @see javafx.scene.canvas.GraphicsContext
-- * @see javafx.scene.effect.BlendMode
-- * @see javafx.scene.effect.Reflection
-- * @see javafx.scene.image.ImageView
-- * @see javafx.scene.paint.Color
-- * @see javafx.scene.paint.CycleMethod
-- * @see javafx.scene.paint.Paint
-- * @see javafx.scene.paint.RadialGradient
-+ * @see jfx2web.Canvas
-+ * @see jfx2web.GraphicsContext
-+ * @see jfx2web.BlendMode
-+ * @see jfx2web.Reflection
-+ * @see jfx2web.ImageView
-+ * @see jfx2web.Color
-+ * @see jfx2web.CycleMethod
-+ * @see jfx2web.Paint
-+ * @see jfx2web.RadialGradient
+  * @see javafx.scene.canvas.Canvas
+  * @see javafx.scene.canvas.GraphicsContext
+  * @see javafx.scene.effect.BlendMode
+  * @see javafx.scene.effect.Reflection
+  * @see javafx.scene.image.ImageView
+  * @see javafx.scene.paint.Color
+  * @see javafx.scene.paint.CycleMethod
+  * @see javafx.scene.paint.Paint
+  * @see javafx.scene.paint.RadialGradient
   *
   * @related /Graphics 2d/Colorful Circles
   */
@@ -138,14 +124,10 @@
   */
  package ensemble.samples.graphics2d.canvas;
  
--import javafx.scene.canvas.GraphicsContext;
--import javafx.scene.paint.Color;
--import javafx.scene.paint.Paint;
--
-+import jfx2web.GraphicsContext;
-+import jfx2web.Color;
-+import jfx2web.Paint;
-+
+ import javafx.scene.canvas.GraphicsContext;
+ import javafx.scene.paint.Color;
+ import javafx.scene.paint.Paint;
+ 
  /**
   * A Simple Particle that draws its self as a circle.
   */
@@ -262,32 +244,19 @@
  import java.util.ArrayList;
  import java.util.Iterator;
  import java.util.List;
--import javafx.animation.AnimationTimer;
--import javafx.scene.canvas.Canvas;
--import javafx.scene.canvas.GraphicsContext;
--import javafx.scene.effect.BlendMode;
--import javafx.scene.effect.Reflection;
--import javafx.scene.image.ImageView;
--import javafx.scene.layout.Pane;
--import javafx.scene.paint.Color;
--import javafx.scene.paint.CycleMethod;
--import javafx.scene.paint.Paint;
--import javafx.scene.paint.RadialGradient;
--import javafx.scene.paint.Stop;
--
-+import jfx2web.AnimationTimer;
-+import jfx2web.Canvas;
-+import jfx2web.GraphicsContext;
-+import jfx2web.BlendMode;
-+import jfx2web.Reflection;
-+import jfx2web.ImageView;
-+import jfx2web.Pane;
-+import jfx2web.Color;
-+import jfx2web.CycleMethod;
-+import jfx2web.Paint;
-+import jfx2web.RadialGradient;
-+import jfx2web.Stop;
-+
+ import javafx.animation.AnimationTimer;
+ import javafx.scene.canvas.Canvas;
+ import javafx.scene.canvas.GraphicsContext;
+ import javafx.scene.effect.BlendMode;
+ import javafx.scene.effect.Reflection;
+ import javafx.scene.image.ImageView;
+ import javafx.scene.layout.Pane;
+ import javafx.scene.paint.Color;
+ import javafx.scene.paint.CycleMethod;
+ import javafx.scene.paint.Paint;
+ import javafx.scene.paint.RadialGradient;
+ import javafx.scene.paint.Stop;
+ 
  public class SanFranciscoFireworks extends Pane {
      public static final int IMAGE_WIDTH = 1024;
      public static final int IMAGE_HEIGHT = 708;
@@ -318,10 +287,8 @@
          }
          // create canvas
          final String IMAGE = "/ensemble/samples/shared-resources/sf.jpg";
--        String url = getClass().getResource(IMAGE).toExternalForm();
--
-+        String url = jfx2web.Resources.url(getClass(), IMAGE).toExternalForm();
-+
+         String url = getClass().getResource(IMAGE).toExternalForm();
+ 
          canvas = new Canvas(IMAGE_WIDTH, IMAGE_HEIGHT);
          canvas.setBlendMode(BlendMode.ADD);
          canvas.setEffect(new Reflection(0, 0.4, 0.15, 0));

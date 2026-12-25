@@ -1,4 +1,4 @@
-118188
+118293
 @CategoryLineChartApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -34,24 +34,15 @@
  package ensemble.samples.charts.line.category;
  
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.chart.CategoryAxis;
--import javafx.scene.chart.LineChart;
--import javafx.scene.chart.NumberAxis;
--import javafx.scene.chart.XYChart;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.CategoryAxis;
-+import jfx2web.LineChart;
-+import jfx2web.NumberAxis;
-+import jfx2web.XYChart;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.chart.CategoryAxis;
+ import javafx.scene.chart.LineChart;
+ import javafx.scene.chart.NumberAxis;
+ import javafx.scene.chart.XYChart;
+ import javafx.stage.Stage;
+ 
  /**
   * A line chart demonstrating a CategoryAxis implementation.
   *
@@ -101,12 +92,9 @@
   * @playground chart.legendVisible
   * @playground chart.title
   * @playground chart.titleSide
-- * @see javafx.scene.chart.CategoryAxis
-- * @see javafx.scene.chart.LineChart
-- * @see javafx.scene.chart.NumberAxis
-+ * @see jfx2web.CategoryAxis
-+ * @see jfx2web.LineChart
-+ * @see jfx2web.NumberAxis
+  * @see javafx.scene.chart.CategoryAxis
+  * @see javafx.scene.chart.LineChart
+  * @see javafx.scene.chart.NumberAxis
   *
   * @related /Charts/Line/Line Chart
   * @related /Charts/Line/Stock Line Chart

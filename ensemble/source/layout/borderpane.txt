@@ -1,4 +1,4 @@
-106037
+109089
 @BorderPaneApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,32 +33,19 @@
   */
  package ensemble.samples.layout.borderpane;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.Button;
--import javafx.scene.control.Label;
--import javafx.scene.control.ToolBar;
--import javafx.scene.image.Image;
--import javafx.scene.image.ImageView;
--import javafx.scene.layout.AnchorPane;
--import javafx.scene.layout.BorderPane;
--import javafx.scene.layout.VBox;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Button;
-+import jfx2web.Label;
-+import jfx2web.ToolBar;
-+import jfx2web.Image;
-+import jfx2web.ImageView;
-+import jfx2web.AnchorPane;
-+import jfx2web.BorderPane;
-+import jfx2web.VBox;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.Label;
+ import javafx.scene.control.ToolBar;
+ import javafx.scene.image.Image;
+ import javafx.scene.image.ImageView;
+ import javafx.scene.layout.AnchorPane;
+ import javafx.scene.layout.BorderPane;
+ import javafx.scene.layout.VBox;
+ import javafx.stage.Stage;
+ 
  /**
   * An example of  a BorderPane layout, with placement of children in the top,
   * left, center, right, and bottom positions.
@@ -66,16 +53,11 @@
   * @sampleName BorderPane
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/layout-tutorial/index.html JavaFX Layouts
-- * @see javafx.scene.control.Button
-- * @see javafx.scene.control.Label
-- * @see javafx.scene.control.ToolBar
-- * @see javafx.scene.image.ImageView
-- * @see javafx.scene.layout.BorderPane
-+ * @see jfx2web.Button
-+ * @see jfx2web.Label
-+ * @see jfx2web.ToolBar
-+ * @see jfx2web.ImageView
-+ * @see jfx2web.BorderPane
+  * @see javafx.scene.control.Button
+  * @see javafx.scene.control.Label
+  * @see javafx.scene.control.ToolBar
+  * @see javafx.scene.image.ImageView
+  * @see javafx.scene.layout.BorderPane
   * @embedded
   *
   * @related /Layout/AnchorPane
@@ -119,8 +101,7 @@
          Label centerLabel = new Label("Center area.");
          centerLabel.setWrapText(true);
          String IMAGE = "/ensemble/samples/shared-resources/icon-48x48.png";
--        Image ICON_48 = new Image(getClass().getResourceAsStream(IMAGE));
-+        Image ICON_48 = new Image(jfx2web.Resources.address(getClass(), IMAGE));
+         Image ICON_48 = new Image(getClass().getResourceAsStream(IMAGE));
          ImageView imageView = new ImageView(ICON_48);
  
          //Using AnchorPane only to position items in the center

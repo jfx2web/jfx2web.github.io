@@ -1,4 +1,4 @@
-109690
+111605
 @DrilldownPieChartApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -34,26 +34,17 @@
  package ensemble.samples.charts.pie.drilldown;
  
  
--import javafx.application.Application;
-+import jfx2web.Application;
+ import javafx.application.Application;
  import javafx.collections.FXCollections;
  import javafx.collections.ObservableList;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.chart.PieChart;
--import javafx.scene.chart.PieChart.Data;
--import javafx.scene.input.MouseEvent;
--import javafx.stage.Stage;
--
--
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.PieChart;
-+import jfx2web.PieChart.Data;
-+import jfx2web.MouseEvent;
-+import jfx2web.Stage;
-+
-+
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.chart.PieChart;
+ import javafx.scene.chart.PieChart.Data;
+ import javafx.scene.input.MouseEvent;
+ import javafx.stage.Stage;
+ 
+ 
  /**
   * A pie chart that provides the ability to drill down through data. Selecting a
   * segment in the initial pie chart causes the pie chart to display detailed data
@@ -62,10 +53,8 @@
   * @sampleName Drilldown Pie Chart
   * @preview preview.png
   * @docUrl https://docs.oracle.com/javafx/2/charts/jfxpub-charts.htm Using JavaFX Charts Tutorial
-- * @see javafx.scene.chart.PieChart
-- * @see javafx.scene.input.MouseEvent
-+ * @see jfx2web.PieChart
-+ * @see jfx2web.MouseEvent
+  * @see javafx.scene.chart.PieChart
+  * @see javafx.scene.input.MouseEvent
   *
   * @related /Charts/Pie/Drilldown Pie Chart
   */
@@ -81,8 +70,7 @@
                                                   D = new Data("D", 40));
          final PieChart pie = new PieChart(data);
          final String drillDownChartCss =
--            getClass().getResource("DrilldownChart.css").toExternalForm();
-+            jfx2web.Resources.url(getClass(), "DrilldownChart.css").toExternalForm();
+             getClass().getResource("DrilldownChart.css").toExternalForm();
          pie.getStylesheets().add(drillDownChartCss);
  
          setDrilldownData(pie, A, "a");

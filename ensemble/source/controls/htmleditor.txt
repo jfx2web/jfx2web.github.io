@@ -1,4 +1,4 @@
-142772
+142722
 @HTMLEditorApp.java
  /*
   * Copyright (c) 2008, 2025, Oracle and/or its affiliates.
@@ -33,31 +33,19 @@
   */
  package ensemble.samples.controls.htmleditor;
  
--import javafx.application.Application;
-+import jfx2web.Application;
+ import javafx.application.Application;
  import javafx.event.ActionEvent;
--import javafx.geometry.Pos;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.Button;
--import javafx.scene.control.Label;
--import javafx.scene.control.ScrollPane;
--import javafx.scene.control.ScrollPane.ScrollBarPolicy;
--import javafx.scene.layout.VBox;
--import javafx.scene.web.HTMLEditor;
--import javafx.stage.Stage;
--
-+import jfx2web.Pos;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Button;
-+import jfx2web.Label;
-+import jfx2web.ScrollPane;
-+import jfx2web.ScrollPane.ScrollBarPolicy;
-+import jfx2web.VBox;
-+import jfx2web.HTMLEditor;
-+import jfx2web.Stage;
-+
+ import javafx.geometry.Pos;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.Label;
+ import javafx.scene.control.ScrollPane;
+ import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+ import javafx.scene.layout.VBox;
+ import javafx.scene.web.HTMLEditor;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that demonstrates the HTML Editor. You can make changes to the
   * example text, and the resulting generated HTML is displayed.
@@ -65,16 +53,11 @@
   * @sampleName HTML Editor
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.Button
-- * @see javafx.scene.control.Label
-- * @see javafx.scene.control.ScrollPane
-- * @see javafx.scene.layout.VBox
-- * @see javafx.scene.web.HTMLEditor
-+ * @see jfx2web.Button
-+ * @see jfx2web.Label
-+ * @see jfx2web.ScrollPane
-+ * @see jfx2web.VBox
-+ * @see jfx2web.HTMLEditor
+  * @see javafx.scene.control.Button
+  * @see javafx.scene.control.Label
+  * @see javafx.scene.control.ScrollPane
+  * @see javafx.scene.layout.VBox
+  * @see javafx.scene.web.HTMLEditor
   * @conditionalFeatures WEB
   *
   * @related /Graphics2d/Colorful Circles

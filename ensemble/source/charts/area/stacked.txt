@@ -1,4 +1,4 @@
-120160
+120268
 @StackedAreaChartApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -34,24 +34,16 @@
  package ensemble.samples.charts.area.stacked;
  
  
--import javafx.application.Application;
-+import jfx2web.Application;
+ import javafx.application.Application;
  import javafx.collections.FXCollections;
  import javafx.collections.ObservableList;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.chart.NumberAxis;
--import javafx.scene.chart.StackedAreaChart;
--import javafx.stage.Stage;
--
--
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.NumberAxis;
-+import jfx2web.StackedAreaChart;
-+import jfx2web.Stage;
-+
-+
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.chart.NumberAxis;
+ import javafx.scene.chart.StackedAreaChart;
+ import javafx.stage.Stage;
+ 
+ 
  /**
   * A sample that displays data in a stacked area chart.
   *
@@ -105,10 +97,8 @@
   * @playground chart.legendVisible
   * @playground chart.title
   * @playground chart.titleSide
-- * @see javafx.scene.chart.NumberAxis
-- * @see javafx.scene.chart.StackedAreaChart
-+ * @see jfx2web.NumberAxis
-+ * @see jfx2web.StackedAreaChart
+  * @see javafx.scene.chart.NumberAxis
+  * @see javafx.scene.chart.StackedAreaChart
   * @highlight
   *
   *

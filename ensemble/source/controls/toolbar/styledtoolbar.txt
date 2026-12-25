@@ -1,4 +1,4 @@
-102518
+104515
 @StyledToolBarApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,26 +33,16 @@
   */
  package ensemble.samples.controls.toolbar.styledtoolbar;
  
--import javafx.application.Application;
--import javafx.geometry.Insets;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.Button;
--import javafx.scene.control.Slider;
--import javafx.scene.control.ToolBar;
--import javafx.scene.layout.VBox;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Insets;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Button;
-+import jfx2web.Slider;
-+import jfx2web.ToolBar;
-+import jfx2web.VBox;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.geometry.Insets;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.Slider;
+ import javafx.scene.control.ToolBar;
+ import javafx.scene.layout.VBox;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that shows three ToolBars, two of which are styled specifically with
   * a separate CSS style sheet.
@@ -60,12 +50,9 @@
   * @sampleName Styled Tool Bar
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.Button
-- * @see javafx.scene.control.Slider
-- * @see javafx.scene.control.ToolBar
-+ * @see jfx2web.Button
-+ * @see jfx2web.Slider
-+ * @see jfx2web.ToolBar
+  * @see javafx.scene.control.Button
+  * @see javafx.scene.control.Slider
+  * @see javafx.scene.control.ToolBar
   *
   * @related /Media/Advanced Media
   * @related /Controls/Toolbar/Tool Bar
@@ -85,8 +72,7 @@
  
          ToolBar darkToolbar = createToolBar("dark");
          final String styledToolBarCss =
--            getClass().getResource("StyledToolBar.css").toExternalForm();
-+            jfx2web.Resources.url(getClass(), "StyledToolBar.css").toExternalForm();
+             getClass().getResource("StyledToolBar.css").toExternalForm();
          darkToolbar.getStylesheets().add(styledToolBarCss);
  
          ToolBar blueToolbar = createToolBar("blue");

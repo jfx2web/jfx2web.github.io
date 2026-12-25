@@ -1,4 +1,4 @@
-96579
+99787
 @ReflectionApp.java
  /*
   * Copyright (c) 2008, 2024, Oracle and/or its affiliates.
@@ -33,24 +33,15 @@
   */
  package ensemble.samples.graphics2d.effects.reflection;
  
--import javafx.application.Application;
--import javafx.scene.Group;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.effect.Reflection;
--import javafx.scene.image.Image;
--import javafx.scene.image.ImageView;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Group;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Reflection;
-+import jfx2web.Image;
-+import jfx2web.ImageView;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Group;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.effect.Reflection;
+ import javafx.scene.image.Image;
+ import javafx.scene.image.ImageView;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that demonstrates how a reflection effect is affected by various settings.
   *
@@ -62,10 +53,8 @@
   * @playground reflection.fraction (name="Reflection Fraction", min=0, max=1)
   * @playground reflection.topOffset (name="Reflection Top Offset", min=-10, max=10)
   *
-- * @see javafx.scene.effect.Reflection
-- * @see javafx.scene.effect.Effect
-+ * @see jfx2web.Reflection
-+ * @see jfx2web.Effect
+  * @see javafx.scene.effect.Reflection
+  * @see javafx.scene.effect.Effect
   * @embedded
   *
   * @related /Graphics 2d/Bouncing Balls
@@ -82,8 +71,7 @@
  
      public Parent createContent() {
          String BOAT = "/ensemble/samples/shared-resources/boat.jpg";
--        Image image = new Image(getClass().getResourceAsStream(BOAT));
-+        Image image = new Image(jfx2web.Resources.address(getClass(), BOAT));
+         Image image = new Image(getClass().getResourceAsStream(BOAT));
          ImageView sample = new ImageView(image);
          sample.setPreserveRatio(true);
          sample.setEffect(reflection);

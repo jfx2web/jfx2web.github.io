@@ -1,4 +1,4 @@
-98693
+100637
 @TextValidatorApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,22 +33,14 @@
   */
  package ensemble.samples.controls.text.textvalidator;
  
--import javafx.application.Application;
--import javafx.geometry.Insets;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.TextField;
--import javafx.scene.layout.StackPane;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Insets;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.TextField;
-+import jfx2web.StackPane;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.geometry.Insets;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.TextField;
+ import javafx.scene.layout.StackPane;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that demonstrates text validation. If the value in the TextField is
   * a small number, the field becomes yellow. If the value in the TextField is
@@ -57,8 +49,7 @@
   * @sampleName Text Validator
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/user-interface-tutorial/text.htm#JFXUI734 Using JavaFX Text
-- * @see javafx.scene.control.TextField
-+ * @see jfx2web.TextField
+  * @see javafx.scene.control.TextField
   *
   * @related /Controls/Text/Advanced Label
   * @related /Controls/Text/Bidi
@@ -103,8 +94,7 @@
          rootSP.setPadding(new Insets(12));
          rootSP.getChildren().add(pane);
          final String validatorCss =
--            getClass().getResource("Validators.css").toExternalForm();
-+            jfx2web.Resources.url(getClass(), "Validators.css").toExternalForm();
+             getClass().getResource("Validators.css").toExternalForm();
          pane.getStylesheets().add(validatorCss);
          return rootSP;
      }
@@ -161,10 +151,8 @@
  import javafx.beans.Observable;
  import javafx.beans.value.ChangeListener;
  import javafx.beans.value.ObservableValue;
--import javafx.scene.control.TextInputControl;
--
-+import jfx2web.TextInputControl;
-+
+ import javafx.scene.control.TextInputControl;
+ 
  public class TextInputValidatorPane<C extends TextInputControl>
              extends ValidatorPane<C> {
  
@@ -282,10 +270,8 @@
   */
  package ensemble.samples.controls.text.textvalidator;
  
--import javafx.scene.Parent;
--
-+import jfx2web.Parent;
-+
+ import javafx.scene.Parent;
+ 
  public class ValidationResult extends Parent {
      public enum Type { ERROR, WARNING, SUCCESS }
      private final String message;
@@ -338,10 +324,8 @@
   */
  package ensemble.samples.controls.text.textvalidator;
  
--import javafx.scene.control.Control;
--
-+import jfx2web.Control;
-+
+ import javafx.scene.control.Control;
+ 
  public interface Validator<C extends Control> {
      public ValidationResult validate(C control);
  }
@@ -385,12 +369,9 @@
  import javafx.beans.property.SimpleObjectProperty;
  import javafx.beans.value.ObservableValue;
  import javafx.event.EventHandler;
--import javafx.scene.control.Control;
--import javafx.scene.layout.Region;
--
-+import jfx2web.Control;
-+import jfx2web.Region;
-+
+ import javafx.scene.control.Control;
+ import javafx.scene.layout.Region;
+ 
  public abstract class ValidatorPane<C extends Control> extends Region {
  
      /**

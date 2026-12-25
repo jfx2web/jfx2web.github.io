@@ -1,4 +1,4 @@
-109378
+109503
 @AccordionApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,28 +33,17 @@
   */
  package ensemble.samples.controls.accordion;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.Accordion;
--import javafx.scene.control.Button;
--import javafx.scene.control.TitledPane;
--import javafx.scene.paint.Color;
--import javafx.scene.shape.Rectangle;
--import javafx.scene.text.Text;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Accordion;
-+import jfx2web.Button;
-+import jfx2web.TitledPane;
-+import jfx2web.Color;
-+import jfx2web.Rectangle;
-+import jfx2web.Text;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.Accordion;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.TitledPane;
+ import javafx.scene.paint.Color;
+ import javafx.scene.shape.Rectangle;
+ import javafx.scene.text.Text;
+ import javafx.stage.Stage;
+ 
  /**
   * An example of an accordion control. You can use accordion controls to define
   * individual panes and  display them one at a time.
@@ -62,14 +51,10 @@
   * @sampleName Accordion
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.Accordion
-- * @see javafx.scene.control.Button
-- * @see javafx.scene.control.TitledPane
-- * @see javafx.scene.shape.Rectangle
-+ * @see jfx2web.Accordion
-+ * @see jfx2web.Button
-+ * @see jfx2web.TitledPane
-+ * @see jfx2web.Rectangle
+  * @see javafx.scene.control.Accordion
+  * @see javafx.scene.control.Button
+  * @see javafx.scene.control.TitledPane
+  * @see javafx.scene.shape.Rectangle
   * @embedded
   *
   * @related /Controls/Toggle Button

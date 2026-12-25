@@ -1,4 +1,4 @@
-124470
+126558
 @AudioAreaChartApp.java
  /*
   * Copyright (c) 2008, 2018, Oracle and/or its affiliates.
@@ -34,51 +34,31 @@
  package ensemble.samples.charts.area.audio;
  
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.chart.AreaChart;
--import javafx.scene.chart.NumberAxis;
--import javafx.scene.chart.NumberAxis.DefaultFormatter;
--import javafx.scene.chart.XYChart;
--import javafx.scene.media.AudioSpectrumListener;
--import javafx.scene.media.Media;
--import javafx.scene.media.MediaPlayer;
--import javafx.stage.Stage;
--
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.AreaChart;
-+import jfx2web.NumberAxis;
-+import jfx2web.NumberAxis.DefaultFormatter;
-+import jfx2web.XYChart;
-+import jfx2web.AudioSpectrumListener;
-+import jfx2web.Media;
-+import jfx2web.MediaPlayer;
-+import jfx2web.Stage;
-+
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.chart.AreaChart;
+ import javafx.scene.chart.NumberAxis;
+ import javafx.scene.chart.NumberAxis.DefaultFormatter;
+ import javafx.scene.chart.XYChart;
+ import javafx.scene.media.AudioSpectrumListener;
+ import javafx.scene.media.Media;
+ import javafx.scene.media.MediaPlayer;
+ import javafx.stage.Stage;
+ 
+ 
  /**
   * An area chart that shows audio spectrum of a music file being played.
   *
   * @sampleName Audio Area Chart
   * @preview preview.png
-- * @see javafx.scene.chart.AreaChart
-- * @see javafx.scene.chart.Chart
-- * @see javafx.scene.chart.NumberAxis
-- * @see javafx.scene.chart.XYChart
-- * @see javafx.scene.media.AudioSpectrumListener
-- * @see javafx.scene.media.Media
-- * @see javafx.scene.media.MediaPlayer
-+ * @see jfx2web.AreaChart
-+ * @see jfx2web.Chart
-+ * @see jfx2web.NumberAxis
-+ * @see jfx2web.XYChart
-+ * @see jfx2web.AudioSpectrumListener
-+ * @see jfx2web.Media
-+ * @see jfx2web.MediaPlayer
+  * @see javafx.scene.chart.AreaChart
+  * @see javafx.scene.chart.Chart
+  * @see javafx.scene.chart.NumberAxis
+  * @see javafx.scene.chart.XYChart
+  * @see javafx.scene.media.AudioSpectrumListener
+  * @see javafx.scene.media.Media
+  * @see javafx.scene.media.MediaPlayer
   * @docUrl https://docs.oracle.com/javafx/2/charts/jfxpub-charts.htm Using JavaFX Charts Tutorial
   * @conditionalFeatures MEDIA
   *
@@ -117,10 +97,8 @@
          final NumberAxis yAxis = new NumberAxis(0, 50, 10);
          final AreaChart<Number, Number> ac = new AreaChart<>(xAxis, yAxis);
          final String audioAreaChartCss =
--            getClass().getResource("AudioAreaChart.css").toExternalForm();
--
-+            jfx2web.Resources.url(getClass(), "AudioAreaChart.css").toExternalForm();
-+
+             getClass().getResource("AudioAreaChart.css").toExternalForm();
+ 
          // setup media
          final Media audioMedia = new Media(AUDIO_URI);
          audioMediaPlayer = new MediaPlayer(audioMedia);

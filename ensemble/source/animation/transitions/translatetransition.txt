@@ -1,4 +1,4 @@
-99000
+98932
 @TranslateTransitionApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,24 +33,15 @@
   */
  package ensemble.samples.animation.transitions.translatetransition;
  
--import javafx.animation.Timeline;
--import javafx.animation.TranslateTransition;
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.layout.Pane;
--import javafx.scene.paint.Color;
--import javafx.scene.shape.Circle;
--import javafx.stage.Stage;
-+import jfx2web.Timeline;
-+import jfx2web.TranslateTransition;
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.Pane;
-+import jfx2web.Color;
-+import jfx2web.Circle;
-+import jfx2web.Stage;
+ import javafx.animation.Timeline;
+ import javafx.animation.TranslateTransition;
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.layout.Pane;
+ import javafx.scene.paint.Color;
+ import javafx.scene.shape.Circle;
+ import javafx.stage.Stage;
  import javafx.util.Duration;
  
  /**
@@ -60,10 +51,8 @@
   * @sampleName Translate Transition
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/visual-effects-tutorial/animations.htm#JFXTE149 JavaFX Transitions & Animation
-- * @see javafx.animation.TranslateTransition
-- * @see javafx.animation.Transition
-+ * @see jfx2web.TranslateTransition
-+ * @see jfx2web.Transition
+  * @see javafx.animation.TranslateTransition
+  * @see javafx.animation.Transition
   *
   * @related /Animation/Transitions/Fade Transition
   * @related /Animation/Transitions/Fill Transition

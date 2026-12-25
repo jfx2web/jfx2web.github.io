@@ -1,4 +1,4 @@
-98335
+100330
 @HiddenSplitPaneApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
@@ -33,30 +33,21 @@
   */
  package ensemble.samples.controls.splitpane;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.SplitPane;
--import javafx.scene.layout.Region;
--import javafx.stage.Stage;
--
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.SplitPane;
-+import jfx2web.Region;
-+import jfx2web.Stage;
-+
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.SplitPane;
+ import javafx.scene.layout.Region;
+ import javafx.stage.Stage;
+ 
  /**
   * A sample that demonstrates styling a hidden split pane with CSS.
   *
   * @sampleName Hidden SplitPane
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.SplitPane
-- * @see javafx.scene.layout.Region
-+ * @see jfx2web.SplitPane
-+ * @see jfx2web.Region
+  * @see javafx.scene.control.SplitPane
+  * @see javafx.scene.layout.Region
   * @embedded
   *
   * @related /Language/SwingInterop
@@ -74,8 +65,7 @@
  
          final SplitPane splitPane = new SplitPane();
          final String hidingSplitPaneCss =
--            getClass().getResource("HiddenSplitPane.css").toExternalForm();
-+            jfx2web.Resources.url(getClass(), "HiddenSplitPane.css").toExternalForm();
+             getClass().getResource("HiddenSplitPane.css").toExternalForm();
          splitPane.setId("hiddenSplitter");
          splitPane.getItems().addAll(region1, region2, region3);
          splitPane.setDividerPositions(0.33, 0.66);

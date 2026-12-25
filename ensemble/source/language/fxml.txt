@@ -38,40 +38,26 @@
  import java.util.logging.Level;
  import java.util.logging.Logger;
  
--import javafx.application.Application;
--import javafx.fxml.FXMLLoader;
--import javafx.fxml.Initializable;
--import javafx.fxml.JavaFXBuilderFactory;
--import javafx.scene.Scene;
--import javafx.scene.Group;
--import javafx.scene.layout.AnchorPane;
--import javafx.stage.Stage;
--import javafx.scene.Parent;
--
-+import jfx2web.Application;
-+import jfx2web.FXMLLoader;
-+import jfx2web.Initializable;
-+import jfx2web.JavaFXBuilderFactory;
-+import jfx2web.Scene;
-+import jfx2web.Group;
-+import jfx2web.AnchorPane;
-+import jfx2web.Stage;
-+import jfx2web.Parent;
-+
+ import javafx.application.Application;
+ import javafx.fxml.FXMLLoader;
+ import javafx.fxml.Initializable;
+ import javafx.fxml.JavaFXBuilderFactory;
+ import javafx.scene.Scene;
+ import javafx.scene.Group;
+ import javafx.scene.layout.AnchorPane;
+ import javafx.stage.Stage;
+ import javafx.scene.Parent;
+ 
  /**
   * FXML-based Login screen sample
   *
   * @sampleName FXML Login Demo
   * @preview preview.png
   * @docUrl http://docs.oracle.com/javase/8/javafx/fxml-tutorial/why_use_fxml.htm#JFXMG137 JavaFX UI with FXML
-- * @see javafx.fxml.FXML
-- * @see javafx.fxml.FXMLLoader
-- * @see javafx.fxml.Initializable
-- * @see javafx.fxml.JavaFXBuilderFactory
-+ * @see jfx2web.FXML
-+ * @see jfx2web.FXMLLoader
-+ * @see jfx2web.Initializable
-+ * @see jfx2web.JavaFXBuilderFactory
+  * @see javafx.fxml.FXML
+  * @see javafx.fxml.FXMLLoader
+  * @see javafx.fxml.Initializable
+  * @see javafx.fxml.JavaFXBuilderFactory
   * @embedded
   *
   * @related /Language/String Binding
@@ -140,11 +126,9 @@
  
      private Initializable replaceSceneContent(String fxml) throws Exception {
          FXMLLoader loader = new FXMLLoader();
--        InputStream in = FXMLLoginDemoApp.class.getResourceAsStream(fxml);
-+        InputStream in = jfx2web.Resources.stream(FXMLLoginDemoApp.class, fxml);
+         InputStream in = FXMLLoginDemoApp.class.getResourceAsStream(fxml);
          loader.setBuilderFactory(new JavaFXBuilderFactory());
--        loader.setLocation(FXMLLoginDemoApp.class.getResource(fxml));
-+        loader.setLocation(jfx2web.Resources.url(FXMLLoginDemoApp.class, fxml));
+         loader.setLocation(FXMLLoginDemoApp.class.getResource(fxml));
          AnchorPane page;
  
          try {
@@ -243,22 +227,14 @@
  import java.net.URL;
  import java.util.ResourceBundle;
  import javafx.event.ActionEvent;
--import javafx.fxml.FXML;
--import javafx.fxml.Initializable;
--import javafx.scene.control.Button;
--import javafx.scene.control.Label;
--import javafx.scene.control.PasswordField;
--import javafx.scene.control.TextField;
--import javafx.scene.layout.AnchorPane;
--
-+import jfx2web.FXML;
-+import jfx2web.Initializable;
-+import jfx2web.Button;
-+import jfx2web.Label;
-+import jfx2web.PasswordField;
-+import jfx2web.TextField;
-+import jfx2web.AnchorPane;
-+
+ import javafx.fxml.FXML;
+ import javafx.fxml.Initializable;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.Label;
+ import javafx.scene.control.PasswordField;
+ import javafx.scene.control.TextField;
+ import javafx.scene.layout.AnchorPane;
+ 
  /**
   * Login Controller.
   */
@@ -338,27 +314,17 @@
  
  import java.net.URL;
  import java.util.ResourceBundle;
--import javafx.animation.FadeTransition;
-+import jfx2web.FadeTransition;
+ import javafx.animation.FadeTransition;
  import javafx.event.ActionEvent;
--import javafx.fxml.FXML;
--import javafx.fxml.Initializable;
--import javafx.scene.control.Button;
--import javafx.scene.control.CheckBox;
--import javafx.scene.control.Hyperlink;
--import javafx.scene.control.Label;
--import javafx.scene.control.TextArea;
--import javafx.scene.control.TextField;
--import javafx.scene.layout.AnchorPane;
-+import jfx2web.FXML;
-+import jfx2web.Initializable;
-+import jfx2web.Button;
-+import jfx2web.CheckBox;
-+import jfx2web.Hyperlink;
-+import jfx2web.Label;
-+import jfx2web.TextArea;
-+import jfx2web.TextField;
-+import jfx2web.AnchorPane;
+ import javafx.fxml.FXML;
+ import javafx.fxml.Initializable;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.CheckBox;
+ import javafx.scene.control.Hyperlink;
+ import javafx.scene.control.Label;
+ import javafx.scene.control.TextArea;
+ import javafx.scene.control.TextField;
+ import javafx.scene.layout.AnchorPane;
  import javafx.util.Duration;
  
  /**

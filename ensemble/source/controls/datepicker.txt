@@ -1,4 +1,4 @@
-195057
+195001
 @DatePickerApp.java
  /*
   * Copyright (c) 2013, 2016, Oracle and/or its affiliates.
@@ -36,47 +36,29 @@
  import java.time.LocalDate;
  import java.util.Iterator;
  import java.util.Locale;
--import javafx.application.Application;
-+import jfx2web.Application;
+ import javafx.application.Application;
  import javafx.beans.value.ChangeListener;
  import javafx.beans.value.ObservableValue;
  import javafx.collections.FXCollections;
  import javafx.collections.ObservableList;
  import javafx.event.ActionEvent;
--import javafx.geometry.Pos;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.CheckMenuItem;
--import javafx.scene.control.DateCell;
--import javafx.scene.control.DatePicker;
--import javafx.scene.control.Menu;
--import javafx.scene.control.MenuBar;
--import javafx.scene.control.MenuItem;
--import javafx.scene.control.RadioMenuItem;
--import javafx.scene.control.Toggle;
--import javafx.scene.control.ToggleGroup;
--import javafx.scene.control.Tooltip;
--import javafx.scene.layout.HBox;
--import javafx.scene.layout.VBox;
--import javafx.scene.text.Text;
--import javafx.stage.Stage;
-+import jfx2web.Pos;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.CheckMenuItem;
-+import jfx2web.DateCell;
-+import jfx2web.DatePicker;
-+import jfx2web.Menu;
-+import jfx2web.MenuBar;
-+import jfx2web.MenuItem;
-+import jfx2web.RadioMenuItem;
-+import jfx2web.Toggle;
-+import jfx2web.ToggleGroup;
-+import jfx2web.Tooltip;
-+import jfx2web.HBox;
-+import jfx2web.VBox;
-+import jfx2web.Text;
-+import jfx2web.Stage;
+ import javafx.geometry.Pos;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.CheckMenuItem;
+ import javafx.scene.control.DateCell;
+ import javafx.scene.control.DatePicker;
+ import javafx.scene.control.Menu;
+ import javafx.scene.control.MenuBar;
+ import javafx.scene.control.MenuItem;
+ import javafx.scene.control.RadioMenuItem;
+ import javafx.scene.control.Toggle;
+ import javafx.scene.control.ToggleGroup;
+ import javafx.scene.control.Tooltip;
+ import javafx.scene.layout.HBox;
+ import javafx.scene.layout.VBox;
+ import javafx.scene.text.Text;
+ import javafx.stage.Stage;
  import javafx.util.Callback;
  
  
@@ -87,18 +69,12 @@
   * @sampleName DatePicker
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.CheckMenuItem
-- * @see javafx.scene.control.DateCell
-- * @see javafx.scene.control.DatePicker
-- * @see javafx.scene.control.MenuBar
-- * @see javafx.scene.control.RadioMenuItem
-- * @see javafx.scene.control.ToggleGroup
-+ * @see jfx2web.CheckMenuItem
-+ * @see jfx2web.DateCell
-+ * @see jfx2web.DatePicker
-+ * @see jfx2web.MenuBar
-+ * @see jfx2web.RadioMenuItem
-+ * @see jfx2web.ToggleGroup
+  * @see javafx.scene.control.CheckMenuItem
+  * @see javafx.scene.control.DateCell
+  * @see javafx.scene.control.DatePicker
+  * @see javafx.scene.control.MenuBar
+  * @see javafx.scene.control.RadioMenuItem
+  * @see javafx.scene.control.ToggleGroup
   *
   * @related /Controls/ColorPicker
   * @related /Controls/Menu
@@ -258,8 +234,7 @@
                      RadioMenuItem item =
                          (RadioMenuItem)localeToggleGroup.getSelectedToggle();
                      String selectedLocale = item.getText().replace('_', '-');
--                    Locale locale = Locale.forLanguageTag(selectedLocale);
-+                    Locale locale = jfx2web.Resources.locale(selectedLocale);
+                     Locale locale = Locale.forLanguageTag(selectedLocale);
                      Locale.setDefault(locale);
                      datePicker = createDatePicker();
                      final boolean showWeek = showWeekNumMenuItem.isSelected();

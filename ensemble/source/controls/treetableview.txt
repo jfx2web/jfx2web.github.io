@@ -1,4 +1,4 @@
-133601
+133569
 @TreeTableViewApp.java
  /*
   * Copyright (c) 2013, 2016, Oracle and/or its affiliates.
@@ -33,26 +33,16 @@
   */
  package ensemble.samples.controls.treetableview;
  
--import javafx.application.Application;
--import javafx.scene.Parent;
--import javafx.scene.Scene;
--import javafx.scene.control.TreeItem;
--import javafx.scene.control.TreeTableCell;
--import javafx.scene.control.TreeTableColumn;
--import javafx.scene.control.TreeTableView;
--import javafx.scene.control.cell.TextFieldTreeTableCell;
--import javafx.scene.control.cell.TreeItemPropertyValueFactory;
--import javafx.stage.Stage;
-+import jfx2web.Application;
-+import jfx2web.Parent;
-+import jfx2web.Scene;
-+import jfx2web.TreeItem;
-+import jfx2web.TreeTableCell;
-+import jfx2web.TreeTableColumn;
-+import jfx2web.TreeTableView;
-+import jfx2web.TextFieldTreeTableCell;
-+import jfx2web.TreeItemPropertyValueFactory;
-+import jfx2web.Stage;
+ import javafx.application.Application;
+ import javafx.scene.Parent;
+ import javafx.scene.Scene;
+ import javafx.scene.control.TreeItem;
+ import javafx.scene.control.TreeTableCell;
+ import javafx.scene.control.TreeTableColumn;
+ import javafx.scene.control.TreeTableView;
+ import javafx.scene.control.cell.TextFieldTreeTableCell;
+ import javafx.scene.control.cell.TreeItemPropertyValueFactory;
+ import javafx.stage.Stage;
  import javafx.util.Callback;
  
  /**
@@ -61,18 +51,12 @@
   * @sampleName TreeTableView
   * @preview preview.png
   * @docUrl http://www.oracle.com/pls/topic/lookup?ctx=javase80&id=JFXUI336 Using JavaFX UI Controls
-- * @see javafx.scene.control.TreeItem
-- * @see javafx.scene.control.TreeTableCell
-- * @see javafx.scene.control.TreeTableColumn
-- * @see javafx.scene.control.TreeTableView
-- * @see javafx.scene.control.cell.TextFieldTreeTableCell
-- * @see javafx.scene.control.cell.TreeItemPropertyValueFactory
-+ * @see jfx2web.TreeItem
-+ * @see jfx2web.TreeTableCell
-+ * @see jfx2web.TreeTableColumn
-+ * @see jfx2web.TreeTableView
-+ * @see jfx2web.TextFieldTreeTableCell
-+ * @see jfx2web.TreeItemPropertyValueFactory
+  * @see javafx.scene.control.TreeItem
+  * @see javafx.scene.control.TreeTableCell
+  * @see javafx.scene.control.TreeTableColumn
+  * @see javafx.scene.control.TreeTableView
+  * @see javafx.scene.control.cell.TextFieldTreeTableCell
+  * @see javafx.scene.control.cell.TreeItemPropertyValueFactory
   * @embedded
   *
   * @related /Controls/TableView
