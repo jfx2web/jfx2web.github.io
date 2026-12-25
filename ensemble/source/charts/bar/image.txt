@@ -1,4 +1,4 @@
-116792
+121686
 @ImageBarChartApp.java
  /*
   * Copyright (c) 2008, 2016, Oracle and/or its affiliates.
