@@ -6,4 +6,4 @@ The demo site of [jfx2web](https://github.com/jfx2web): https://jfx2web.github.i
 - `demos`: small pages. Their sources are in [demos](https://github.com/jfx2web/demos) and in the folder `checks` of [components](https://github.com/jfx2web/components).
 - `mixed`: one page with HTML from the server, a Vue template, a view in Java and JavaFX controls. Its source is in `mixed-source`.
 
-This repository holds built pages. The pages are built from jfx2web 7be1f30 and components 8ad2ecc. The licences of everything here are in [NOTICE.txt](NOTICE.txt).
+This repository holds built pages. The pages are built from jfx2web 7be1f30 and components 2f1a2c7. The licences of everything here are in [NOTICE.txt](NOTICE.txt).
